@@ -22,3 +22,10 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Mapa interactivo
+
+El visor ofrece texturas exteriores, plano isométrico y vista 2D cenital,
+manteniendo la simbología, las calles y las coordenadas del mundo completo.
+Consulta [la guía de generación local de texturas Build 42](scripts/README-texturas.md)
+para crear los recursos a partir de tu instalación del juego.
