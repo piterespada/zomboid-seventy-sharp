@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Crosshair, Minus, Plus, PanelLeftClose, PanelLeftOpen, ArrowUpRight, Maximize2 } from 'lucide-react';
 import { parseWorldMap, parseViewHash, viewHash, WORLD_WIDTH, WORLD_HEIGHT, type MapView, type WorldMap } from '@/lib/world-map';
 import { createMapRenderer, ROOFS } from '@/lib/map-renderer';
+import { drawStreetLabels, findStreets, type Street } from '@/lib/streets';
 import { isoZoomAt, panBy, screenToWorld } from '@/lib/iso';
 
 // Zona de San Pedro Sula con más edificios.
@@ -17,6 +18,13 @@ export function GameMap() {
   const [sidebar, setSidebar] = useState(true);
   const [targetX, setTargetX] = useState(''), [targetY, setTargetY] = useState(''), [coordinateError, setCoordinateError] = useState('');
 
+  const [streets, setStreets] = useState<Street[]>([]);
+  const [query, setQuery] = useState(''), [searchInfo, setSearchInfo] = useState('');
+  const search = useRef({ query: '', index: -1 });
+  useEffect(() => {
+    // Los nombres son opcionales: si fallan, el mapa sigue funcionando.
+    fetch('/streets.json').then(r => (r.ok ? r.json() : [])).then(setStreets).catch(() => setStreets([]));
+  }, []);
   useEffect(() => {
     const controller = new AbortController(); setError(''); setMap(null);
     fetch('/worldmap.bin', { signal: controller.signal }).then(response => { if (!response.ok) throw new Error('No se pudo descargar el mapa.'); return response.arrayBuffer(); }).then(buffer => { if (!controller.signal.aborted) setMap(parseWorldMap(buffer)); }).catch(error => { if (!controller.signal.aborted) setError(error instanceof Error ? error.message : 'No se pudo cargar el mapa.'); });
@@ -28,12 +36,12 @@ export function GameMap() {
     let current = parseViewHash(window.location.hash) ?? START;
     let width = el.clientWidth, height = el.clientHeight, frame = 0, hashTimer = 0;
     const updateHash = () => { window.clearTimeout(hashTimer); hashTimer = window.setTimeout(() => window.history.replaceState(window.history.state, '', viewHash(current)), 150); };
-    const draw = () => { frame = 0; const pending = render(current, width, height); setView({ ...current }); updateHash(); if (pending) schedule(); };
+    const draw = () => { frame = 0; const pending = render(current, width, height); if (canvas.current) drawStreetLabels(canvas.current, streets, current, width, height); setView({ ...current }); updateHash(); if (pending) schedule(); };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(draw); };
     const fit = () => { current = { x: WORLD_WIDTH / 2, y: WORLD_HEIGHT / 2, zoom: Math.max(-6, Math.log2(Math.min(width, 2 * height) / (WORLD_WIDTH + WORLD_HEIGHT) * 0.96)) }; schedule(); };
     schedule();
     controls.current = {
-      go: (x, y) => { current = { ...current, x, y }; schedule(); },
+      go: (x, y) => { current = { ...current, x, y, zoom: Math.max(current.zoom, -0.5) }; schedule(); },
       zoom: delta => { current = isoZoomAt(current, Math.min(3, current.zoom + delta), width / 2, height / 2, width, height); schedule(); },
       fit,
     };
@@ -61,7 +69,19 @@ export function GameMap() {
     const keyDown = (event: KeyboardEvent) => { if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) { event.preventDefault(); current = panBy(current, event.key === 'ArrowLeft' ? 80 : event.key === 'ArrowRight' ? -80 : 0, event.key === 'ArrowUp' ? 80 : event.key === 'ArrowDown' ? -80 : 0); schedule(); } else if (event.key === '+' || event.key === '-') { event.preventDefault(); controls.current?.zoom(event.key === '+' ? 0.5 : -0.5); } };
     el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('keydown', keyDown); window.addEventListener('hashchange', hashChange);
     return () => { resize.disconnect(); window.cancelAnimationFrame(frame); window.clearTimeout(hashTimer); controls.current = null; el.removeEventListener('wheel', wheel); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.removeEventListener('keydown', keyDown); window.removeEventListener('hashchange', hashChange); };
-  }, [map]);
+  }, [map, streets]);
+  const findStreet = (event: FormEvent) => {
+    event.preventDefault();
+    const results = findStreets(streets, query);
+    if (!results.length) { setSearchInfo('No hay calles con ese nombre.'); return; }
+    // Buscar de nuevo el mismo nombre salta a la siguiente coincidencia.
+    const index = search.current.query === query ? (search.current.index + 1) % results.length : 0;
+    search.current = { query, index };
+    const found = results[index]!;
+    setSearchInfo(`${found.name} (${index + 1} de ${results.length})`);
+    controls.current?.go(found.x, found.y);
+  };
+  const names = [...new Set(streets.map(s => s[0]))];
   const go = (event: FormEvent) => { event.preventDefault(); const x = Number(targetX), y = Number(targetY); if (!targetX.trim() || !targetY.trim() || !Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > WORLD_WIDTH || y > WORLD_HEIGHT) { setCoordinateError(`Usa X entre 0 y ${WORLD_WIDTH}, Y entre 0 y ${WORLD_HEIGHT}.`); return; } setCoordinateError(''); controls.current?.go(x, y); };
   const scale = 2 ** view.zoom;
   const scaleTiles = 2 ** Math.round(Math.log2(100 / scale));
@@ -73,6 +93,7 @@ export function GameMap() {
       <div className="map-workspace">
         <aside className={`map-sidebar ${sidebar ? '' : 'sidebar-closed'}`} aria-label="Panel del mapa">
           <div className="sidebar-section sidebar-intro"><span className="eyebrow">EXPLORADOR</span><h2>El mundo, a tu alcance.</h2><p>Explora el territorio en vista isométrica.</p></div>
+          <section className="sidebar-section"><h2 className="section-title">Buscar calle</h2><form onSubmit={findStreet}><div className="coordinate-fields" style={{ gridTemplateColumns: '1fr' }}><label><input aria-label="Nombre de calle o avenida" list="street-names" value={query} onChange={e => setQuery(e.target.value)} placeholder="Calle o avenida" /></label></div><datalist id="street-names">{names.map(name => <option key={name} value={name} />)}</datalist><button className="go-button" disabled={!map || !streets.length} type="submit">Buscar</button>{searchInfo && <p role="status">{searchInfo}</p>}</form></section>
           <section className="sidebar-section"><h2 className="section-title"><Crosshair size={16} /> Ir a coordenadas</h2><form onSubmit={go}><div className="coordinate-fields"><label>X<input aria-label="Coordenada X" inputMode="decimal" type="number" step="any" value={targetX} onChange={e => setTargetX(e.target.value)} placeholder="0" /></label><label>Y<input aria-label="Coordenada Y" inputMode="decimal" type="number" step="any" value={targetY} onChange={e => setTargetY(e.target.value)} placeholder="0" /></label></div><button className="go-button" disabled={!map} type="submit">Ir a ubicación <ArrowUpRight size={16} /></button>{coordinateError && <p className="coordinate-error" role="alert">{coordinateError}</p>}</form></section>
           <section className="sidebar-section legend"><h2 className="section-title">LEYENDA DEL MAPA</h2><div><i className="legend-forest" />Bosques y naturaleza</div><div><i className="legend-water" />Agua y ríos</div><div><i className="legend-road" />Carreteras y senderos</div><div><i className="legend-rail" />Ferrocarril</div><h3 className="section-title">EDIFICIOS</h3>{BUILDING_LEGEND.map(([kind, label]) => <div key={kind}><i style={{ background: ROOFS[kind] }} />{label}</div>)}</section>
         </aside>
