@@ -1,5 +1,5 @@
 import type { MapView } from "./world-map";
-import { project } from "./iso";
+import { project, type MapProjection } from "./iso";
 
 /** [nombre, anchura, [x1, y1, x2, y2, ...]] en tiles del mundo. */
 export type Street = [string, number, number[]];
@@ -83,17 +83,17 @@ export function streetAt(streets: Street[], x: number, y: number, radius: number
 }
 
 /** Pinta en azul la calle seleccionada. */
-export function drawStreetHighlight(canvas: HTMLCanvasElement, parts: number[][], view: MapView, width: number, height: number) {
+export function drawStreetHighlight(canvas: HTMLCanvasElement, parts: number[][], view: MapView, width: number, height: number, projection: MapProjection = "isometric") {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const dpr = canvas.width / width, scale = 2 ** view.zoom, c = project(view.x, view.y);
+  const dpr = canvas.width / width, scale = 2 ** view.zoom, c = project(view.x, view.y, projection);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   ctx.beginPath();
   for (const p of parts)
     for (let i = 0; i < p.length; i += 2) {
-      const q = project(p[i]!, p[i + 1]!);
+      const q = project(p[i]!, p[i + 1]!, projection);
       const x = (q.x - c.x) * scale + width / 2, y = (q.y - c.y) * scale + height / 2;
       if (i) ctx.lineTo(x, y);
       else ctx.moveTo(x, y);
@@ -104,10 +104,10 @@ export function drawStreetHighlight(canvas: HTMLCanvasElement, parts: number[][]
 }
 
 /** Escribe los nombres sobre el mapa, siguiendo la dirección de cada calle y sin solaparlos. */
-export function drawStreetLabels(canvas: HTMLCanvasElement, streets: Street[], view: MapView, width: number, height: number) {
+export function drawStreetLabels(canvas: HTMLCanvasElement, streets: Street[], view: MapView, width: number, height: number, projection: MapProjection = "isometric") {
   const ctx = canvas.getContext("2d");
   if (!ctx || view.zoom < -2.5) return;
-  const dpr = canvas.width / width, scale = 2 ** view.zoom, c = project(view.x, view.y);
+  const dpr = canvas.width / width, scale = 2 ** view.zoom, c = project(view.x, view.y, projection);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.font = "600 12px sans-serif";
   ctx.textAlign = "center";
@@ -124,7 +124,7 @@ export function drawStreetLabels(canvas: HTMLCanvasElement, streets: Street[], v
     // Tramo visible más largo de la calle.
     let best = 0, bx = 0, by = 0, angle = 0, total = 0;
     for (let i = 2; i < p.length; i += 2) {
-      const a = project(p[i - 2]!, p[i - 1]!), b = project(p[i]!, p[i + 1]!);
+      const a = project(p[i - 2]!, p[i - 1]!, projection), b = project(p[i]!, p[i + 1]!, projection);
       const dx = (b.x - a.x) * scale, dy = (b.y - a.y) * scale, d = Math.hypot(dx, dy);
       total += d;
       const x = ((a.x + b.x) / 2 - c.x) * scale + width / 2, y = ((a.y + b.y) / 2 - c.y) * scale + height / 2;
