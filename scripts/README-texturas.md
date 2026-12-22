@@ -20,7 +20,7 @@ carpeta `media\texturepacks` de Project Zomboid en Steam. Ajusta estas rutas
 si tu instalación está en otro disco:
 
 ```powershell
-$map = 'C:\Users\Eduardo\Downloads\San_Nigger_Sula'
+$map = 'C:\Ruta\Al\MapaCustom'
 $tex = 'C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\texturepacks'
 Get-ChildItem -LiteralPath $map -Recurse -Filter '19_49.lotheader' | Select-Object -ExpandProperty DirectoryName
 Get-ChildItem -LiteralPath $tex -Filter '*.pack' | Select-Object Name

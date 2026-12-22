@@ -1,31 +1,158 @@
 # Zomboid Seventy Sharp
 
-Solo dame una paguina en negro que diga en grande y en medio "Project Zomboid Mod #67"
+**Mapa interactivo de un mundo personalizado de Project Zomboid y futuro sistema de seguimiento multijugador.**
 
-This project was built with [Lovable](https://lovable.dev).
+Proyecto comunitario e independiente para **Project Zomboid Build 42.23**, diseñado para facilitar la exploración del mapa y, en una segunda fase, mostrar la posición y el estado de los supervivientes en partidas alojadas por uno de los jugadores (*hosted*).
 
-## Build with Lovable
+El visor utiliza la geometría del mundo personalizado, no el mapa vanilla. Su extensión es de **18,688 × 14,592 tiles**.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1754962f-00e0-4236-91b9-e81fe71b80d1).
+## Vista previa
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Las capturas son del visor funcionando con los datos reales del mundo personalizado.
 
-## Development
+### Vista general del mundo
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+El encuadre completo permite reconocer las principales zonas urbanas, cuerpos de agua y vías de comunicación del mapa.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+![Mapa personalizado completo de 18,688 × 14,592 tiles](docs/screenshots/mapa-completo.webp)
+
+### Plano isométrico
+
+Permite distinguir las huellas de edificios por categoría, sin que sus fachadas oculten las vías.
+
+![Plano isométrico con calles etiquetadas y edificios coloreados](docs/screenshots/plano-isometrico.webp)
+
+### Vista 2D cenital
+
+La misma ubicación vista desde arriba. Conserva la simbología, el nombre de las calles y las coordenadas del mundo.
+
+![Vista cenital 2D del mismo sector del mapa](docs/screenshots/vista-2d.webp)
+
+## Funcionalidades
+
+| Funcionalidad | Estado |
+| --- | --- |
+| Mapa vectorial del mundo completo, con zoom y desplazamiento | Disponible |
+| Plano isométrico con edificios representados mediante huellas de colores | Disponible |
+| Vista cenital 2D con simbología cartográfica | Disponible |
+| Nombres de calles, buscador y resaltado de tramos | Disponible |
+| Navegación por coordenadas y enlace compartible | Disponible |
+| Vista exterior isométrica con texturas | Implementada; requiere generar las imágenes localmente |
+| Texturizado de todas las celdas | Pendiente de generación y validación |
+| Puntos de referencia personalizados | Planificado |
+| Seguimiento de jugadores en vivo | Planificado; fuera del visor actual |
+| Visualización interior por plantas | Fuera del alcance actual |
+
+El modo de texturas carga imágenes de las celdas visibles a distintas resoluciones. Si no están disponibles, o el zoom es demasiado lejano, muestra la simbología vectorial como alternativa.
+
+## Arquitectura
+
+### Fase 1 — Mapa interactivo
+
+```mermaid
+flowchart LR
+    A["worldmap.bin<br/>IGMB"] --> B["Lector e índice espacial"]
+    C["streets.json"] --> D["Búsqueda y etiquetas"]
+    B --> E["Canvas 2D<br/>proyección isométrica o cenital"]
+    D --> E
+    F["Archivos del mapa y packs<br/>de la instalación local"] --> G["Generador Python"]
+    G --> H["Manifiesto + imágenes WebP<br/>por celda y resolución"]
+    H --> E
+    E --> I["Visor React"]
 ```
 
-## Mapa interactivo
+- **Geometría:** lectura binaria del formato IGMB, con índice espacial de celdas de 256 × 256 tiles.
+- **Renderizado:** Canvas 2D con mosaicos de 512 × 512 píxeles, caché LRU y generación progresiva de las regiones visibles.
+- **Navegación:** proyección cenital o isométrica, etiquetas adaptadas al ángulo de las calles, búsqueda, selección y preservación de coordenadas.
+- **Texturas:** manifiesto de cobertura, carga bajo demanda, niveles de detalle y límites de caché. Los archivos del juego se utilizan localmente para generar las imágenes.
 
-El visor ofrece texturas exteriores, plano isométrico y vista 2D cenital,
-manteniendo la simbología, las calles y las coordenadas del mundo completo.
-Consulta [la guía de generación local de texturas Build 42](scripts/README-texturas.md)
-para crear los recursos a partir de tu instalación del juego.
+### Fase 2 — Rastreo de jugadores (propuesta)
+
+```mermaid
+flowchart LR
+    A["Partida hosted<br/>Project Zomboid B42.23"] --> B["Mod de servidor<br/>Lua"]
+    B --> C["Archivo local de estado"]
+    C --> D["Puente Node.js o Bun"]
+    D --> E["Supabase Realtime"]
+    E --> F["Capa de jugadores<br/>en el visor"]
+```
+
+La arquitectura prevista separa el rastreo del motor cartográfico. Un mod Lua captura el estado de los jugadores, un puente local transmite las actualizaciones a Supabase y una capa independiente del mapa muestra los marcadores.
+
+El diseño contempla coordenadas y piso, identidad del personaje, movimiento, salud, equipamiento, vehículo y hora del mundo. **El flujo anterior describe el objetivo de la segunda fase, no una integración activa en este repositorio.** Su instalación, seguridad, consentimiento de jugadores y pruebas en una partida real quedan pendientes.
+
+## Tecnologías
+
+| Área | Tecnología |
+| --- | --- |
+| Interfaz | React 19, TypeScript, Tailwind CSS 4 |
+| Aplicación y desarrollo | TanStack Start, Vite |
+| Motor cartográfico | HTML Canvas 2D y proyecciones propias |
+| Generación de imágenes | Python 3.10+ y Pillow |
+| Backend previsto | Supabase Realtime |
+| Pruebas | Vitest |
+| Entorno de edición conectado | Lovable |
+
+## Ejecutar el visor localmente
+
+Necesitas [Bun](https://bun.sh/) para instalar las dependencias mediante el archivo de bloqueo incluido. No se necesita una copia de Project Zomboid ni configurar Supabase para explorar las dos vistas vectoriales.
+
+```bash
+git clone https://github.com/piterespada/zomboid-seventy-sharp.git
+cd zomboid-seventy-sharp
+bun install --frozen-lockfile
+bun run dev
+```
+
+Abre la dirección local que indique Vite. Elige una vista desde el panel izquierdo. Puedes buscar una calle, introducir coordenadas X/Y o ajustar el encuadre a todo el mundo.
+
+### Generar las texturas exteriores
+
+Para el modo **Texturas**, necesitas una instalación local compatible con Build 42.23, los pares `.lotheader` y `.lotpack` del mapa personalizado y Python con Pillow.
+
+Consulta la [guía completa de generación local de texturas](scripts/README-texturas.md) para probar primero una celda y luego procesar el conjunto completo de archivos del mapa.
+
+El visor busca por defecto `public/textures/manifest.json` y las imágenes correspondientes. Para servirlas desde un alojamiento autorizado, se puede configurar `VITE_MAP_TEXTURES_URL` antes de compilar.
+
+> [!NOTE]
+> La vista texturizada se validó con una celda de muestra. Todavía es necesario generar todas las celdas, comprobar la continuidad visual y revisar la cobertura. El repositorio no distribuye los packs de texturas de Project Zomboid ni las imágenes generadas con ellos.
+
+## Estructura del repositorio
+
+```text
+public/
+├── worldmap.bin                 # Geometría del mundo personalizado
+└── streets.json                 # Nombres y segmentos de calles
+src/
+├── components/map/game-map.tsx  # Visor, controles y navegación
+├── lib/world-map.ts             # Lector IGMB e índice espacial
+├── lib/iso.ts                   # Proyecciones y cámara
+├── lib/map-renderer.ts          # Renderizado vectorial y caché
+├── lib/streets.ts               # Búsqueda, etiquetas y resaltado
+├── lib/texture-map.ts           # Carga y caché de texturas
+└── test/                        # Pruebas automatizadas
+scripts/
+├── generate_textures.py         # Generador local de imágenes
+└── README-texturas.md            # Guía de generación
+docs/screenshots/                # Capturas reales del visor
+```
+
+## Pruebas y construcción
+
+```bash
+bun run test
+bun run build
+bun run preview
+```
+
+Antes de fusionar cambios que afecten al visor, comprueba las pruebas automatizadas, la compilación, las distintas proyecciones y la búsqueda de calles.
+
+## Desarrollo y contribuciones
+
+Usa ramas independientes y revisa los cambios en un Pull Request antes de fusionarlos. El proyecto está conectado a [Lovable](https://lovable.dev/projects/1754962f-00e0-4236-91b9-e81fe71b80d1); los cambios de la rama conectada se sincronizan con el editor. No reescribas el historial publicado ni incluyas secretos o archivos de juego en Git. Consulta también [AGENTS.md](AGENTS.md).
+
+## Derechos y atribución
+
+Proyecto independiente, no oficial y no afiliado a The Indie Stone. Project Zomboid y sus recursos pertenecen a sus titulares correspondientes. Las capturas del README muestran la representación vectorial del mapa personalizado. Los recursos del juego necesarios para generar las texturas se obtienen de la instalación local, no del repositorio.
+
+No hay una licencia de software declarada en este repositorio; su visibilidad pública no implica por sí sola autorización para reutilizar o redistribuir todos sus contenidos.
