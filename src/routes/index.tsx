@@ -1,18 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GameMap } from "@/components/map/game-map";
-import { snapshotQuery } from "@/lib/positions-query";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Project Zomboid Mod #67" },
-      { name: "description", content: "Explora el mapa de Project Zomboid y sigue a los jugadores en directo." },
+      { name: "description", content: "Explora en 2.5D el mapa de Project Zomboid." },
       { property: "og:title", content: "Project Zomboid Mod #67" },
-      { property: "og:description", content: "Mapa interactivo y posiciones de jugadores en directo." },
+      { property: "og:description", content: "Mapa interactivo en 2.5D." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.prefetchQuery(snapshotQuery),
   component: GameMap,
 });

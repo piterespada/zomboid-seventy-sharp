@@ -221,7 +221,7 @@
 .legend h2 { font-size: 9px; color: var(--map-muted); letter-spacing: 1.5px; }
 .legend > div { display: flex; gap: 10px; align-items: center; color: var(--map-muted); font-size: 11px; margin: 14px 0; }
 .legend i { width: 11px; height: 11px; display: inline-block; border-radius: 2px; }
-.legend-forest { background: var(--map-forest); }.legend-water { background: var(--map-water); }.legend-road { background: var(--map-road); }.legend-rail { background: var(--map-rail); }.legend-building { background: var(--map-building); }
+.legend-forest { background: var(--map-forest); }.legend-water { background: var(--map-water); }.legend-road { background: #86827a; }.legend-rail { background: var(--map-rail); }.legend-building { background: var(--map-building); }
 .sidebar-bottom { margin-top: auto; padding: 22px; display: flex; align-items: center; gap: 10px; font-size: 10px; color: var(--map-muted); }
 .sidebar-bottom svg { color: var(--map-green); flex-shrink: 0; }
 .sidebar-bottom span span { display: block; margin-top: 6px; opacity: .6; font-size: 9px; }

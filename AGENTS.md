@@ -30,5 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture
-- Keep the home route as a browser-rendered vector game map; parse the committed binary without modifying it and index features by cell to keep navigation efficient.
-- Store the latest live-player snapshot in Lovable Cloud; the public positions route verifies the bearer token before atomic replacement, while reads remain public and read-only.
+- The home route is a browser-rendered 2.5D (isometric) map drawn from `public/worldmap.bin` (do not modify that file). No live player positions for now; the Cloud database is unused.
