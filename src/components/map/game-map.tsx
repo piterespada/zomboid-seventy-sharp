@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Crosshair, Minus, Plus, PanelLeftClose, PanelLeftOpen, ArrowUpRight, Maximize2 } from 'lucide-react';
 import { parseWorldMap, parseViewHash, viewHash, WORLD_WIDTH, WORLD_HEIGHT, type MapView, type WorldMap } from '@/lib/world-map';
 import { createMapRenderer, ROOFS } from '@/lib/map-renderer';
-import { drawStreetLabels, findStreets, type Street } from '@/lib/streets';
+import { drawStreetHighlight, drawStreetLabels, findStreets, streetAt, type Street } from '@/lib/streets';
 import { isoZoomAt, panBy, screenToWorld } from '@/lib/iso';
 
 // Zona de San Pedro Sula con más edificios.
@@ -21,6 +21,7 @@ export function GameMap() {
   const [streets, setStreets] = useState<Street[]>([]);
   const [query, setQuery] = useState(''), [searchInfo, setSearchInfo] = useState('');
   const search = useRef({ query: '', index: -1 });
+  const selected = useRef<number[][] | null>(null);
   useEffect(() => {
     // Los nombres son opcionales: si fallan, el mapa sigue funcionando.
     fetch('/streets.json').then(r => (r.ok ? r.json() : [])).then(setStreets).catch(() => setStreets([]));
@@ -36,7 +37,7 @@ export function GameMap() {
     let current = parseViewHash(window.location.hash) ?? START;
     let width = el.clientWidth, height = el.clientHeight, frame = 0, hashTimer = 0;
     const updateHash = () => { window.clearTimeout(hashTimer); hashTimer = window.setTimeout(() => window.history.replaceState(window.history.state, '', viewHash(current)), 150); };
-    const draw = () => { frame = 0; const pending = render(current, width, height); if (canvas.current) drawStreetLabels(canvas.current, streets, current, width, height); setView({ ...current }); updateHash(); if (pending) schedule(); };
+    const draw = () => { frame = 0; const pending = render(current, width, height); if (selected.current) drawStreetHighlight(drawing, selected.current, current, width, height); drawStreetLabels(drawing, streets, current, width, height); setView({ ...current }); updateHash(); if (pending) schedule(); };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(draw); };
     const fit = () => { current = { x: WORLD_WIDTH / 2, y: WORLD_HEIGHT / 2, zoom: Math.max(-6, Math.log2(Math.min(width, 2 * height) / (WORLD_WIDTH + WORLD_HEIGHT) * 0.96)) }; schedule(); };
     schedule();
@@ -50,7 +51,8 @@ export function GameMap() {
     type Point = { x: number; y: number };
     const pointers = new Map<number, Point>();
     const point = (event: PointerEvent): Point => { const rect = el.getBoundingClientRect(); return { x: event.clientX - rect.left, y: event.clientY - rect.top }; };
-    const down = (event: PointerEvent) => { if (event.button !== 0) return; el.setPointerCapture(event.pointerId); pointers.set(event.pointerId, point(event)); el.classList.add('is-dragging'); };
+    let press: Point | null = null;
+    const down = (event: PointerEvent) => { if (event.button !== 0) return; press = pointers.size ? null : point(event); el.setPointerCapture(event.pointerId); pointers.set(event.pointerId, point(event)); el.classList.add('is-dragging'); };
     const move = (event: PointerEvent) => {
       const next = point(event), world = screenToWorld(current, next.x, next.y, width, height);
       setCursor({ x: Math.floor(world.x), y: Math.floor(world.y) });
@@ -64,7 +66,18 @@ export function GameMap() {
       } else current = panBy(current, next.x - previous.x, next.y - previous.y);
       schedule();
     };
-    const up = (event: PointerEvent) => { pointers.delete(event.pointerId); if (el.hasPointerCapture(event.pointerId)) el.releasePointerCapture(event.pointerId); if (!pointers.size) el.classList.remove('is-dragging'); };
+    const up = (event: PointerEvent) => {
+      // Un toque sin arrastrar selecciona la calle (o quita la selección).
+      const end = point(event);
+      if (event.type === 'pointerup' && press && Math.hypot(end.x - press.x, end.y - press.y) < 6) {
+        const world = screenToWorld(current, end.x, end.y, width, height);
+        const match = streetAt(streets, world.x, world.y, 12 / 2 ** current.zoom);
+        selected.current = match?.parts ?? null;
+        setSearchInfo(match?.name ?? '');
+        schedule();
+      }
+      press = null;
+      pointers.delete(event.pointerId); if (el.hasPointerCapture(event.pointerId)) el.releasePointerCapture(event.pointerId); if (!pointers.size) el.classList.remove('is-dragging'); };
     const hashChange = () => { const restored = parseViewHash(window.location.hash); if (restored) { current = restored; schedule(); } };
     const keyDown = (event: KeyboardEvent) => { if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) { event.preventDefault(); current = panBy(current, event.key === 'ArrowLeft' ? 80 : event.key === 'ArrowRight' ? -80 : 0, event.key === 'ArrowUp' ? 80 : event.key === 'ArrowDown' ? -80 : 0); schedule(); } else if (event.key === '+' || event.key === '-') { event.preventDefault(); controls.current?.zoom(event.key === '+' ? 0.5 : -0.5); } };
     el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('keydown', keyDown); window.addEventListener('hashchange', hashChange);
@@ -73,11 +86,12 @@ export function GameMap() {
   const findStreet = (event: FormEvent) => {
     event.preventDefault();
     const results = findStreets(streets, query);
-    if (!results.length) { setSearchInfo('No hay calles con ese nombre.'); return; }
+    if (!results.length) { selected.current = null; setSearchInfo('No hay calles con ese nombre.'); controls.current?.zoom(0); return; }
     // Buscar de nuevo el mismo nombre salta a la siguiente coincidencia.
     const index = search.current.query === query ? (search.current.index + 1) % results.length : 0;
     search.current = { query, index };
     const found = results[index]!;
+    selected.current = found.parts;
     setSearchInfo(`${found.name} (${index + 1} de ${results.length})`);
     controls.current?.go(found.x, found.y);
   };
