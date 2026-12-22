@@ -1,7 +1,7 @@
 import { visibleFeatures, type WorldMap, type MapFeature, type MapView } from "./world-map";
 import { project, unproject } from "./iso";
 
-const ROOFS: Record<string, string> = { Residential: "#b9745c", CommunityServices: "#9a93c4", Industrial: "#8d939c", RetailAndCommercial: "#6f93b8", RestaurantsAndEntertainment: "#d0a04e", Medical: "#cf6a70", yes: "#b39684" };
+export const ROOFS: Record<string, string> = { Residential: "#b9745c", CommunityServices: "#9a93c4", Industrial: "#8d939c", RetailAndCommercial: "#6f93b8", RestaurantsAndEntertainment: "#d0a04e", Medical: "#cf6a70", yes: "#b39684" };
 const ROADS: Record<string, [number, string]> = { primary: [12, "#6d6b67"], secondary: [9, "#77746e"], tertiary: [6, "#86827a"], trail: [2.5, "#a8926c"] };
 const FLOORS: Record<string, [number, number]> = { Residential: [1, 2], yes: [1, 2], CommunityServices: [2, 3], Industrial: [2, 3], RetailAndCommercial: [2, 4], RestaurantsAndEntertainment: [2, 3], Medical: [3, 4] };
 const FLOOR = 4; // altura de un piso en unidades proyectadas

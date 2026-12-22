@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Crosshair, Minus, Plus, PanelLeftClose, PanelLeftOpen, ArrowUpRight, Maximize2 } from 'lucide-react';
 import { parseWorldMap, parseViewHash, viewHash, WORLD_WIDTH, WORLD_HEIGHT, type MapView, type WorldMap } from '@/lib/world-map';
-import { createMapRenderer } from '@/lib/map-renderer';
+import { createMapRenderer, ROOFS } from '@/lib/map-renderer';
 import { isoZoomAt, panBy, screenToWorld } from '@/lib/iso';
 
 // Zona de San Pedro Sula con más edificios.
+const BUILDING_LEGEND = [['Residential', 'Viviendas'], ['RetailAndCommercial', 'Comercios'], ['RestaurantsAndEntertainment', 'Restaurantes y entretenimiento'], ['CommunityServices', 'Servicios comunitarios'], ['Medical', 'Salud y hospitales'], ['Industrial', 'Industrias'], ['yes', 'Sin clasificar']] as const;
 const START: MapView = { x: 9100, y: 7400, zoom: -0.5 };
 
 type MapControl = { go: (x: number, y: number) => void; zoom: (delta: number) => void; fit: () => void };
@@ -73,7 +74,7 @@ export function GameMap() {
         <aside className={`map-sidebar ${sidebar ? '' : 'sidebar-closed'}`} aria-label="Panel del mapa">
           <div className="sidebar-section sidebar-intro"><span className="eyebrow">EXPLORADOR</span><h2>El mundo, a tu alcance.</h2><p>Explora el territorio en vista isométrica.</p></div>
           <section className="sidebar-section"><h2 className="section-title"><Crosshair size={16} /> Ir a coordenadas</h2><form onSubmit={go}><div className="coordinate-fields"><label>X<input aria-label="Coordenada X" inputMode="decimal" type="number" step="any" value={targetX} onChange={e => setTargetX(e.target.value)} placeholder="0" /></label><label>Y<input aria-label="Coordenada Y" inputMode="decimal" type="number" step="any" value={targetY} onChange={e => setTargetY(e.target.value)} placeholder="0" /></label></div><button className="go-button" disabled={!map} type="submit">Ir a ubicación <ArrowUpRight size={16} /></button>{coordinateError && <p className="coordinate-error" role="alert">{coordinateError}</p>}</form></section>
-          <section className="sidebar-section legend"><h2 className="section-title">LEYENDA DEL MAPA</h2><div><i className="legend-forest" />Bosques y naturaleza</div><div><i className="legend-water" />Agua y ríos</div><div><i className="legend-road" />Carreteras y senderos</div><div><i className="legend-rail" />Ferrocarril</div><div><i className="legend-building" />Edificios</div></section>
+          <section className="sidebar-section legend"><h2 className="section-title">LEYENDA DEL MAPA</h2><div><i className="legend-forest" />Bosques y naturaleza</div><div><i className="legend-water" />Agua y ríos</div><div><i className="legend-road" />Carreteras y senderos</div><div><i className="legend-rail" />Ferrocarril</div><h3 className="section-title">EDIFICIOS</h3>{BUILDING_LEGEND.map(([kind, label]) => <div key={kind}><i style={{ background: ROOFS[kind] }} />{label}</div>)}</section>
         </aside>
         <div className="map-stage">
           <div className="map-surface" ref={surface} tabIndex={0} role="region" aria-label="Mapa interactivo" data-testid="map-surface"><canvas ref={canvas} aria-label="Mapa vectorial del mundo" /></div>
