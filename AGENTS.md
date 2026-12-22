@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture
-- Keep this app as a single static TanStack Start home route; no services are needed for the title-only page.
+- Keep the home route as a browser-rendered vector game map; parse the committed binary without modifying it and index features by cell to keep navigation efficient.
+- Store the latest live-player snapshot in Lovable Cloud; the public positions route verifies the bearer token before atomic replacement, while reads remain public and read-only.

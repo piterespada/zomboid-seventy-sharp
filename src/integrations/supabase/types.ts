@@ -14,13 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      player_snapshots: {
+        Row: {
+          id: boolean
+          players: NonNullable<Json>
+          received_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          players?: NonNullable<Json>
+          received_at?: string
+        }
+        Update: {
+          id?: boolean
+          players?: NonNullable<Json>
+          received_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      replace_player_snapshot: { Args: { new_players: Json }; Returns: string }
     }
     Enums: {
       [_ in never]: never
