@@ -38,7 +38,7 @@ La misma ubicación vista desde arriba. Conserva la simbología, el nombre de la
 | Nombres de calles, buscador y resaltado de tramos | Disponible |
 | Navegación por coordenadas y enlace compartible | Disponible |
 | Vista exterior isométrica con texturas | Implementada; requiere generar las imágenes localmente |
-| Texturizado de todas las celdas | Pendiente de generación y validación |
+| Texturizado de todas las celdas | Generado localmente; alojamiento pendiente |
 | Puntos de referencia personalizados | Planificado |
 | Seguimiento de jugadores en vivo | Planificado; fuera del visor actual |
 | Visualización interior por plantas | Fuera del alcance actual |
@@ -115,7 +115,7 @@ Consulta la [guía completa de generación local de texturas](scripts/README-tex
 El visor busca por defecto `public/textures/manifest.json` y las imágenes correspondientes. Para servirlas desde un alojamiento autorizado, se puede configurar `VITE_MAP_TEXTURES_URL` antes de compilar.
 
 > [!NOTE]
-> La vista texturizada se validó con una celda de muestra. Todavía es necesario generar todas las celdas, comprobar la continuidad visual y revisar la cobertura. El repositorio no distribuye los packs de texturas de Project Zomboid ni las imágenes generadas con ellos.
+> El propietario generó las 4,161 celdas del mapa personalizado con cero sprites faltantes según el manifiesto y verificó visualmente varias zonas. La publicación de las imágenes se realiza por separado, no mediante Git. El repositorio no distribuye los packs de texturas del juego.
 
 ## Estructura del repositorio
 
@@ -152,6 +152,8 @@ Antes de fusionar cambios que afecten al visor, comprueba las pruebas automatiza
 Usa ramas independientes y revisa los cambios en un Pull Request antes de fusionarlos. El proyecto está conectado a [Lovable](https://lovable.dev/projects/1754962f-00e0-4236-91b9-e81fe71b80d1); los cambios de la rama conectada se sincronizan con el editor. No reescribas el historial publicado ni incluyas secretos o archivos de juego en Git. Consulta también [AGENTS.md](AGENTS.md).
 
 ## Derechos y atribución
+
+Thanks to The Indie Stone for creating [Project Zomboid](https://projectzomboid.com/), which made this possible. This is an unofficial fan production for non-commercial purposes made under the [Indie Stone Terms](https://projectzomboid.com/blog/support/terms-conditions/).
 
 Proyecto independiente, no oficial y no afiliado a The Indie Stone. Project Zomboid y sus recursos pertenecen a sus titulares correspondientes. Las capturas del README muestran la representación vectorial del mapa personalizado. Los recursos del juego necesarios para generar las texturas se obtienen de la instalación local, no del repositorio.
 

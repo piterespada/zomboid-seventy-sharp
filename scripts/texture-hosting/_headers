@@ -1,0 +1,10 @@
+/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  Link: </>; rel="attribution"
+/manifest.json
+  Cache-Control: no-cache
+/2/*
+  Cache-Control: public, max-age=86400
+/8/*
+  Cache-Control: public, max-age=86400

@@ -79,14 +79,17 @@ No se incluyen los packs ni las imágenes del juego en el repositorio público.
 necesarios antes de distribuir cualquier render que use las texturas del juego.
 La generación local no sube ningún archivo.
 
+### 4. Publicar en Cloudflare Workers Free
+
+Desde PowerShell en Windows, con Wrangler autenticado y el plan **Workers Free**, ejecuta primero `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-textures.ps1` para verificar los archivos, y después añade `-Publish` para confirmar el despliegue. El script publica exclusivamente el manifiesto, las imágenes WebP y la atribución, con CORS para un visor público. No activa servicios de pago. Revisa antes la licencia del juego y cualquier contenido externo.
+
 ## Alcance y validación
 
 El lector admite LOTH/LOTP v1 y PZPK v1, los formatos de los archivos de Build
 42.23 utilizados para la prueba. La celda 19,49 fue comprobada con sus packs
 reales (sin sprites faltantes). La composición es por celda; la continuidad de
 estructuras y vegetación en límites entre celdas debe revisarse con el conjunto
-completo. No se ha generado aquí el mapa texturizado completo porque los pares
-de todas las celdas no estaban disponibles.
+completo. El propietario completó posteriormente las 4,161 celdas con cero sprites faltantes según su manifiesto; la inspección visual se realizó sobre zonas de muestra.
 
 `worldmap.bin` y `streets.json` permanecen intactos. No se intervino el sistema
 de jugadores en directo.
