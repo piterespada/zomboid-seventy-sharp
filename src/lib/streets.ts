@@ -1,5 +1,6 @@
 import type { MapView } from "./world-map";
 import { project, type MapProjection } from "./iso";
+import { overlapsLabel, type LabelBox } from "./label-layout";
 
 /** [nombre, anchura, [x1, y1, x2, y2, ...]] en tiles del mundo. */
 export type Street = [string, number, number[]];
@@ -104,7 +105,7 @@ export function drawStreetHighlight(canvas: HTMLCanvasElement, parts: number[][]
 }
 
 /** Escribe los nombres sobre el mapa, siguiendo la dirección de cada calle y sin solaparlos. */
-export function drawStreetLabels(canvas: HTMLCanvasElement, streets: Street[], view: MapView, width: number, height: number, projection: MapProjection = "isometric") {
+export function drawStreetLabels(canvas: HTMLCanvasElement, streets: Street[], view: MapView, width: number, height: number, projection: MapProjection = "isometric", reserved: readonly LabelBox[] = []) {
   const ctx = canvas.getContext("2d");
   if (!ctx || view.zoom < -2.5) return;
   const dpr = canvas.width / width, scale = 2 ** view.zoom, c = project(view.x, view.y, projection);
@@ -137,6 +138,10 @@ export function drawStreetLabels(canvas: HTMLCanvasElement, streets: Street[], v
     if (text === undefined) widths.set(name, (text = ctx.measureText(name).width));
     if (total < text * 0.8) continue;
     const r = text / 2;
+    // Use the axis-aligned envelope of the rotated street label for POI avoidance.
+    const rx = Math.abs(Math.cos(angle)) * r + Math.abs(Math.sin(angle)) * 8 + 2;
+    const ry = Math.abs(Math.sin(angle)) * r + Math.abs(Math.cos(angle)) * 8 + 2;
+    if (reserved.some(box => overlapsLabel(box, { left: bx - rx, right: bx + rx, top: by - ry, bottom: by + ry }))) continue;
     if (placed.some((o) => Math.hypot(o.x - bx, o.y - by) < (o.name === name ? 320 : (o.r + r) * 0.8))) continue;
     placed.push({ name, x: bx, y: by, r });
     if (angle > Math.PI / 2) angle -= Math.PI;

@@ -1,0 +1,1066 @@
+{
+  "credits": [
+    "Map data (c) OpenStreetMap contributors",
+    "Made with KnoxMap by euclid80tr",
+    "with PonSky, SolarisMare, yoruvell, hamurabi11",
+    "spongebobik, Soner Kochan, Tom N, Zombaxx"
+  ],
+  "landmarks": [
+    {
+      "name": "Iglesia de Cristo Ebenezer",
+      "kind": "building",
+      "x": 10982,
+      "y": 4756
+    },
+    {
+      "name": "Ministerio Internacional La Cosecha",
+      "kind": "building",
+      "x": 11309,
+      "y": 7756
+    },
+    {
+      "name": "El Buen Pastor",
+      "kind": "building",
+      "x": 8494,
+      "y": 8180
+    },
+    {
+      "name": "Iglesia",
+      "kind": "building",
+      "x": 10524,
+      "y": 7281
+    },
+    {
+      "name": "Museo de Antropología e Historia de San Pedro Sula",
+      "kind": "building",
+      "x": 9492,
+      "y": 7096
+    },
+    {
+      "name": "Mercado El Dandy",
+      "kind": "building",
+      "x": 9942,
+      "y": 7602
+    },
+    {
+      "name": "Iglesia Filadelfia",
+      "kind": "building",
+      "x": 11153,
+      "y": 9090
+    },
+    {
+      "name": "Mercado Guamilito",
+      "kind": "building",
+      "x": 9248,
+      "y": 6944
+    },
+    {
+      "name": "Escuela Internacional Sampedrana",
+      "kind": "building",
+      "x": 8094,
+      "y": 6184
+    },
+    {
+      "name": "Iglesia Gran Comisión",
+      "kind": "building",
+      "x": 10862,
+      "y": 3981
+    },
+    {
+      "name": "Guardería #5",
+      "kind": "building",
+      "x": 14732,
+      "y": 10672
+    },
+    {
+      "name": "Templo de San Pedro Sula, Honduras",
+      "kind": "building",
+      "x": 8753,
+      "y": 6316
+    },
+    {
+      "name": "Edificio 1",
+      "kind": "building",
+      "x": 8754,
+      "y": 5932
+    },
+    {
+      "name": "Catedral de San Pedro Apóstol",
+      "kind": "building",
+      "x": 9484,
+      "y": 7243
+    },
+    {
+      "name": "Mount View School",
+      "kind": "building",
+      "x": 8914,
+      "y": 6078
+    },
+    {
+      "name": "UNITEC",
+      "kind": "building",
+      "x": 9397,
+      "y": 4074
+    },
+    {
+      "name": "Movimieno Camino",
+      "kind": "building",
+      "x": 8554,
+      "y": 5362
+    },
+    {
+      "name": "Edificio 2",
+      "kind": "building",
+      "x": 8742,
+      "y": 5894
+    },
+    {
+      "name": "Cancha Sintetica de futball Col. La Pradera",
+      "kind": "building",
+      "x": 11784,
+      "y": 8797
+    },
+    {
+      "name": "Mercado Municipal",
+      "kind": "building",
+      "x": 2649,
+      "y": 12626
+    },
+    {
+      "name": "Centro Cívico Fesitranh",
+      "kind": "building",
+      "x": 11164,
+      "y": 4214
+    },
+    {
+      "name": "Edificio A",
+      "kind": "building",
+      "x": 9058,
+      "y": 6522
+    },
+    {
+      "name": "María Mazzarello",
+      "kind": "building",
+      "x": 8844,
+      "y": 6502
+    },
+    {
+      "name": "Centro de Salud",
+      "kind": "building",
+      "x": 17122,
+      "y": 12652
+    },
+    {
+      "name": "Iglesia de Dios, Ministerio Vida Nueva",
+      "kind": "building",
+      "x": 10937,
+      "y": 4154
+    },
+    {
+      "name": "Centro de Salud Claret",
+      "kind": "building",
+      "x": 14592,
+      "y": 8541
+    },
+    {
+      "name": "Escuela Alanis Lagos",
+      "kind": "building",
+      "x": 12084,
+      "y": 8658
+    },
+    {
+      "name": "Edificio 5",
+      "kind": "building",
+      "x": 8716,
+      "y": 5826
+    },
+    {
+      "name": "Vista del Valle",
+      "kind": "building",
+      "x": 8499,
+      "y": 7141
+    },
+    {
+      "name": "Liceo Morazanico",
+      "kind": "building",
+      "x": 9648,
+      "y": 7258
+    },
+    {
+      "name": "Palacio Municipal de San Pedro Sula",
+      "kind": "building",
+      "x": 9398,
+      "y": 7240
+    },
+    {
+      "name": "Municipalidad de Choloma",
+      "kind": "building",
+      "x": 13219,
+      "y": 1280
+    },
+    {
+      "name": "Edificio C y D",
+      "kind": "building",
+      "x": 8846,
+      "y": 6586
+    },
+    {
+      "name": "CEUTEC",
+      "kind": "building",
+      "x": 9012,
+      "y": 5877
+    },
+    {
+      "name": "Municipalidad de La lima",
+      "kind": "building",
+      "x": 14838,
+      "y": 10790
+    },
+    {
+      "name": "Centro Médico Clínico de Ashonplafa",
+      "kind": "building",
+      "x": 9648,
+      "y": 6971
+    },
+    {
+      "name": "Ashonplafa",
+      "kind": "building",
+      "x": 9644,
+      "y": 7016
+    },
+    {
+      "name": "Parroquia La Resurrección",
+      "kind": "building",
+      "x": 11432,
+      "y": 8580
+    },
+    {
+      "name": "Centro Cristiano Internacional",
+      "kind": "building",
+      "x": 8474,
+      "y": 7590
+    },
+    {
+      "name": "Rio Ulúa",
+      "kind": "water",
+      "x": 18191,
+      "y": 10125
+    },
+    {
+      "name": "Cementerio General San Pedro Apóstol",
+      "kind": "place",
+      "x": 9296,
+      "y": 7763
+    },
+    {
+      "name": "Estadio Olímpico Metropolitano",
+      "kind": "place",
+      "x": 10463,
+      "y": 9165
+    },
+    {
+      "name": "Zizima Eco-Water Park",
+      "kind": "place",
+      "x": 11316,
+      "y": 7562
+    },
+    {
+      "name": "Cementerio de Chamelecón",
+      "kind": "place",
+      "x": 10036,
+      "y": 11461
+    },
+    {
+      "name": "Campo Sabillón",
+      "kind": "place",
+      "x": 10345,
+      "y": 11687
+    },
+    {
+      "name": "Parque Rivera Hernández",
+      "kind": "place",
+      "x": 13568,
+      "y": 9000
+    },
+    {
+      "name": "Campo Felipe Zelaya",
+      "kind": "place",
+      "x": 13777,
+      "y": 8685
+    },
+    {
+      "name": "Complexo Deportivo",
+      "kind": "place",
+      "x": 9978,
+      "y": 10468
+    },
+    {
+      "name": "Campo de Fútbol 6 de Mayo",
+      "kind": "place",
+      "x": 14321,
+      "y": 8583
+    },
+    {
+      "name": "Laguna Jucutuma",
+      "kind": "water",
+      "x": 15623,
+      "y": 7015
+    },
+    {
+      "name": "Campo de fútbol San Juan",
+      "kind": "place",
+      "x": 11881,
+      "y": 7551
+    },
+    {
+      "name": "Campo de futbol",
+      "kind": "place",
+      "x": 11868,
+      "y": 7097
+    },
+    {
+      "name": "Estadio Yankel Rosental",
+      "kind": "place",
+      "x": 10851,
+      "y": 7750
+    },
+    {
+      "name": "Cementerio",
+      "kind": "place",
+      "x": 11866,
+      "y": 8381
+    },
+    {
+      "name": "Campo de Baseball",
+      "kind": "place",
+      "x": 8837,
+      "y": 8740
+    },
+    {
+      "name": "Jardines del Recuerdo",
+      "kind": "place",
+      "x": 8509,
+      "y": 8566
+    },
+    {
+      "name": "Campo de Beisbol Rangers",
+      "kind": "place",
+      "x": 9151,
+      "y": 5392
+    },
+    {
+      "name": "UTH",
+      "kind": "place",
+      "x": 10027,
+      "y": 4793
+    },
+    {
+      "name": "Zizima Eco Water Park",
+      "kind": "place",
+      "x": 11316,
+      "y": 7562
+    },
+    {
+      "name": "Redondel de la Madre",
+      "kind": "place",
+      "x": 8968,
+      "y": 7734
+    },
+    {
+      "name": "Cementerio La Puerta I",
+      "kind": "place",
+      "x": 8854,
+      "y": 9115
+    },
+    {
+      "name": "Cementerio La Puerta II",
+      "kind": "place",
+      "x": 8889,
+      "y": 9314
+    },
+    {
+      "name": "PLISA",
+      "kind": "place",
+      "x": 9685,
+      "y": 5865
+    },
+    {
+      "name": "Campo de Béisbol Centauros",
+      "kind": "place",
+      "x": 9640,
+      "y": 4327
+    },
+    {
+      "name": "Casa Maya",
+      "kind": "place",
+      "x": 9180,
+      "y": 4411
+    },
+    {
+      "name": "Cementerio General de Choloma",
+      "kind": "place",
+      "x": 13392,
+      "y": 1609
+    },
+    {
+      "name": "Estadio Rubén Deras",
+      "kind": "place",
+      "x": 13362,
+      "y": 1163
+    },
+    {
+      "name": "Parque Central de Choloma",
+      "kind": "place",
+      "x": 13177,
+      "y": 1203
+    },
+    {
+      "name": "Antiguo Centro Penal San Pedro Sula",
+      "kind": "place",
+      "x": 9862,
+      "y": 8082
+    },
+    {
+      "name": "Parque México",
+      "kind": "place",
+      "x": 9070,
+      "y": 6712
+    },
+    {
+      "name": "Taki & Take Sports",
+      "kind": "place",
+      "x": 10041,
+      "y": 5513
+    },
+    {
+      "name": "Parque las Naciones Unidas",
+      "kind": "place",
+      "x": 8283,
+      "y": 8067
+    },
+    {
+      "name": "Parque Republica del Perú",
+      "kind": "place",
+      "x": 8632,
+      "y": 7594
+    },
+    {
+      "name": "Parque Santa Mónica",
+      "kind": "place",
+      "x": 10679,
+      "y": 4389
+    },
+    {
+      "name": "Parque Santa Mónica III",
+      "kind": "place",
+      "x": 10606,
+      "y": 4047
+    },
+    {
+      "name": "Parque Infantil Presentación Centeno",
+      "kind": "place",
+      "x": 7996,
+      "y": 7479
+    },
+    {
+      "name": "Cementerio Jardines de la Eternidad",
+      "kind": "place",
+      "x": 9529,
+      "y": 9586
+    },
+    {
+      "name": "Complejo Olímpico Metropolitano",
+      "kind": "place",
+      "x": 10541,
+      "y": 9302
+    },
+    {
+      "name": "Cementerio Jardines del Recuerdo",
+      "kind": "place",
+      "x": 8574,
+      "y": 8434
+    },
+    {
+      "name": "Jardín Botánico / Vivero Municipal",
+      "kind": "place",
+      "x": 14589,
+      "y": 5697
+    },
+    {
+      "name": "Polideportivo Ranger's",
+      "kind": "place",
+      "x": 9130,
+      "y": 5412
+    },
+    {
+      "name": "Sede del Real Club Deportivo España",
+      "kind": "place",
+      "x": 10965,
+      "y": 8892
+    },
+    {
+      "name": "Laguna del Carmen",
+      "kind": "water",
+      "x": 12804,
+      "y": 4847
+    },
+    {
+      "name": "Azucarera Hondureña S.A.",
+      "kind": "place",
+      "x": 10463,
+      "y": 8873
+    },
+    {
+      "name": "Parque Universitario UNAH-VS",
+      "kind": "place",
+      "x": 8735,
+      "y": 5850
+    },
+    {
+      "name": "Parque villa florencia",
+      "kind": "place",
+      "x": 10240,
+      "y": 6405
+    },
+    {
+      "name": "Soccer Field",
+      "kind": "place",
+      "x": 10497,
+      "y": 8212
+    },
+    {
+      "name": "Parque la Cordillera",
+      "kind": "place",
+      "x": 8418,
+      "y": 8159
+    },
+    {
+      "name": "Plaza en Honor a Indio Lempira",
+      "kind": "place",
+      "x": 9351,
+      "y": 7652
+    },
+    {
+      "name": "Parque Central de La Lima",
+      "kind": "place",
+      "x": 14683,
+      "y": 10725
+    },
+    {
+      "name": "Laguna Rancho Tara",
+      "kind": "water",
+      "x": 9439,
+      "y": 4615
+    },
+    {
+      "name": "Campo de Fútbl Oro Verde",
+      "kind": "place",
+      "x": 16312,
+      "y": 11409
+    },
+    {
+      "name": "Aeropuerto Internacional Ramón Villeda Morales",
+      "kind": "place",
+      "x": 14905,
+      "y": 9947
+    },
+    {
+      "name": "Aeródromo Reginaldo Hammer",
+      "kind": "place",
+      "x": 16347,
+      "y": 10387
+    },
+    {
+      "name": "Estadio General Francisco Morazán",
+      "kind": "place",
+      "x": 8976,
+      "y": 7144
+    },
+    {
+      "name": "Parque de la Pasarela",
+      "kind": "place",
+      "x": 8736,
+      "y": 5925
+    },
+    {
+      "name": "Plaza de las Banderas",
+      "kind": "place",
+      "x": 9021,
+      "y": 7183
+    },
+    {
+      "name": "Pista de Motocross",
+      "kind": "place",
+      "x": 10493,
+      "y": 9354
+    },
+    {
+      "name": "Parque Zizima",
+      "kind": "place",
+      "x": 11318,
+      "y": 7563
+    },
+    {
+      "name": "Campo de La Paz",
+      "kind": "place",
+      "x": 15641,
+      "y": 10826
+    },
+    {
+      "name": "Estadio Milton Flores",
+      "kind": "place",
+      "x": 14545,
+      "y": 10717
+    },
+    {
+      "name": "Plaza verde La Pasarela Col. Satelite",
+      "kind": "place",
+      "x": 11629,
+      "y": 8240
+    },
+    {
+      "name": "Area Verde",
+      "kind": "place",
+      "x": 11709,
+      "y": 8422
+    },
+    {
+      "name": "Pasarela Col la Pradera",
+      "kind": "place",
+      "x": 11712,
+      "y": 8505
+    },
+    {
+      "name": "Campo de fútbol Perpetuo Socorro",
+      "kind": "place",
+      "x": 11827,
+      "y": 8442
+    },
+    {
+      "name": "Caminantes",
+      "kind": "place",
+      "x": 11570,
+      "y": 8123
+    },
+    {
+      "name": "La Foresta Club",
+      "kind": "place",
+      "x": 8892,
+      "y": 4932
+    },
+    {
+      "name": "Parque Juan Ramón Molina",
+      "kind": "place",
+      "x": 11236,
+      "y": 4511
+    },
+    {
+      "name": "Campo de Beisbol, HERMACASA",
+      "kind": "place",
+      "x": 11055,
+      "y": 4205
+    },
+    {
+      "name": "Parque Santa Mónica II",
+      "kind": "place",
+      "x": 10548,
+      "y": 4201
+    },
+    {
+      "name": "Nueva Jerusalen",
+      "kind": "place",
+      "x": 13067,
+      "y": 9818
+    },
+    {
+      "name": "La Bombonera",
+      "kind": "place",
+      "x": 15044,
+      "y": 11679
+    },
+    {
+      "name": "Cementerio de La Lima",
+      "kind": "place",
+      "x": 14430,
+      "y": 10845
+    },
+    {
+      "name": "Plaza La Foresta",
+      "kind": "place",
+      "x": 8876,
+      "y": 4949
+    },
+    {
+      "name": "Parque de Villaflorencia",
+      "kind": "place",
+      "x": 10063,
+      "y": 6341
+    },
+    {
+      "name": "Campo de Futbol Col. Miguel Angel Pavon",
+      "kind": "place",
+      "x": 11724,
+      "y": 9588
+    },
+    {
+      "name": "Parque Col. Brisas del Merendon",
+      "kind": "place",
+      "x": 11717,
+      "y": 9391
+    },
+    {
+      "name": "Campo de Fútbol Independencia #1",
+      "kind": "place",
+      "x": 13882,
+      "y": 9990
+    },
+    {
+      "name": "Área Verde Col. San Fernando",
+      "kind": "place",
+      "x": 13429,
+      "y": 9630
+    },
+    {
+      "name": "area verde.",
+      "kind": "place",
+      "x": 9506,
+      "y": 6005
+    },
+    {
+      "name": "area verde",
+      "kind": "place",
+      "x": 9516,
+      "y": 6042
+    },
+    {
+      "name": "La Coca-Cola",
+      "kind": "place",
+      "x": 7506,
+      "y": 7183
+    },
+    {
+      "name": "plaza Agas.",
+      "kind": "place",
+      "x": 9477,
+      "y": 9903
+    },
+    {
+      "name": "Campo Nivada",
+      "kind": "place",
+      "x": 13124,
+      "y": 1009
+    },
+    {
+      "name": "Campo de Fútbol Col. San Francisco",
+      "kind": "place",
+      "x": 13372,
+      "y": 9537
+    },
+    {
+      "name": "Parque principal Colonia Canada",
+      "kind": "place",
+      "x": 13022,
+      "y": 1575
+    },
+    {
+      "name": "Parque Central",
+      "kind": "place",
+      "x": 13065,
+      "y": 1541
+    },
+    {
+      "name": "Represa Hidroelectrica Cuyamel",
+      "kind": "water",
+      "x": 2197,
+      "y": 2576
+    },
+    {
+      "name": "Campo de Fútbol Celeo Gonzales",
+      "kind": "place",
+      "x": 13849,
+      "y": 9592
+    },
+    {
+      "name": "Campo de Fútbol La Planeta",
+      "kind": "place",
+      "x": 13914,
+      "y": 9740
+    },
+    {
+      "name": "Campo de Fútbol Villa Nova",
+      "kind": "place",
+      "x": 13596,
+      "y": 9333
+    },
+    {
+      "name": "Campo de Fútbol Buenos Aires",
+      "kind": "place",
+      "x": 13571,
+      "y": 9653
+    },
+    {
+      "name": "Parque Óscar Lago Gómez",
+      "kind": "place",
+      "x": 13726,
+      "y": 9770
+    },
+    {
+      "name": "Campo de fútbol, Las Vegas del Corozal",
+      "kind": "place",
+      "x": 1611,
+      "y": 1445
+    },
+    {
+      "name": "Cancha;Campo de fútbol, San Antonio de Las Palmas",
+      "kind": "place",
+      "x": 1755,
+      "y": 1122
+    },
+    {
+      "name": "Cancha de Futbol Las Brisas Merendon",
+      "kind": "place",
+      "x": 2182,
+      "y": 5213
+    },
+    {
+      "name": "Cancha de Fútbol Tomalá Merendón",
+      "kind": "place",
+      "x": 1885,
+      "y": 5329
+    },
+    {
+      "name": "Cancha de fútbol Naranjito",
+      "kind": "place",
+      "x": 2778,
+      "y": 6667
+    },
+    {
+      "name": "Cancha de Fútbol",
+      "kind": "place",
+      "x": 841,
+      "y": 4392
+    },
+    {
+      "name": "Cancha de San Isidro",
+      "kind": "place",
+      "x": 2684,
+      "y": 1021
+    },
+    {
+      "name": "Cancha de futbol Gallito",
+      "kind": "place",
+      "x": 4329,
+      "y": 6491
+    },
+    {
+      "name": "Chulavista",
+      "kind": "place",
+      "x": 14803,
+      "y": 11228
+    },
+    {
+      "name": "Parque San José del Pedregal",
+      "kind": "place",
+      "x": 8736,
+      "y": 5736
+    },
+    {
+      "name": "Prado",
+      "kind": "place",
+      "x": 1599,
+      "y": 1338
+    },
+    {
+      "name": "CAMPO SAN SEBASTIAN",
+      "kind": "place",
+      "x": 11946,
+      "y": 8604
+    },
+    {
+      "name": "Campo de Fútbol Col. el Rosario",
+      "kind": "place",
+      "x": 13971,
+      "y": 9901
+    },
+    {
+      "name": "Área Verde Col. 5ta Venecia",
+      "kind": "place",
+      "x": 13656,
+      "y": 9896
+    },
+    {
+      "name": "Laguna Ticamaya",
+      "kind": "water",
+      "x": 17228,
+      "y": 4294
+    },
+    {
+      "name": "Parque Donaldo Sabillón",
+      "kind": "place",
+      "x": 2600,
+      "y": 12714
+    },
+    {
+      "name": "Cancha Las Flores",
+      "kind": "place",
+      "x": 2483,
+      "y": 12245
+    },
+    {
+      "name": "Cancha Los Ángeles",
+      "kind": "place",
+      "x": 2290,
+      "y": 12507
+    },
+    {
+      "name": "Cancha de Fütbol, Santa Margarita",
+      "kind": "place",
+      "x": 2198,
+      "y": 2842
+    },
+    {
+      "name": "Cancha Campisa Hacienda",
+      "kind": "place",
+      "x": 11044,
+      "y": 5380
+    },
+    {
+      "name": "Laguna de Campisa",
+      "kind": "water",
+      "x": 10991,
+      "y": 5257
+    },
+    {
+      "name": "Cementerio Municipal De Cofradía Cortés",
+      "kind": "place",
+      "x": 2132,
+      "y": 13140
+    },
+    {
+      "name": "Campo de Fútbol Alfonso Lacayo",
+      "kind": "place",
+      "x": 14486,
+      "y": 8568
+    },
+    {
+      "name": "Parque Memorial La Resurrección",
+      "kind": "place",
+      "x": 13344,
+      "y": 7766
+    },
+    {
+      "name": "Cementerio Los Laureles",
+      "kind": "place",
+      "x": 13789,
+      "y": 7711
+    },
+    {
+      "name": "Cementerio San José del Boquerón",
+      "kind": "place",
+      "x": 16453,
+      "y": 5952
+    },
+    {
+      "name": "Parque Paraíso",
+      "kind": "place",
+      "x": 11570,
+      "y": 6721
+    },
+    {
+      "name": "Parque Mayorca",
+      "kind": "place",
+      "x": 11417,
+      "y": 6718
+    },
+    {
+      "name": "Parque Salamanca 2",
+      "kind": "place",
+      "x": 11720,
+      "y": 6639
+    },
+    {
+      "name": "Parque Salamanca 3",
+      "kind": "place",
+      "x": 11805,
+      "y": 6633
+    },
+    {
+      "name": "Parque Salamanca 1",
+      "kind": "place",
+      "x": 11621,
+      "y": 6460
+    },
+    {
+      "name": "Parque Las Mercedes",
+      "kind": "place",
+      "x": 10843,
+      "y": 4242
+    },
+    {
+      "name": "Complejo Deportivo Rancho Tara",
+      "kind": "place",
+      "x": 11000,
+      "y": 4623
+    },
+    {
+      "name": "Parque Mackay",
+      "kind": "place",
+      "x": 8869,
+      "y": 4494
+    },
+    {
+      "name": "Complejo Deportivo Villa Tropical",
+      "kind": "place",
+      "x": 9876,
+      "y": 5858
+    },
+    {
+      "name": "Parque El Pedregal",
+      "kind": "place",
+      "x": 8341,
+      "y": 5861
+    },
+    {
+      "name": "Estadio La Pradera",
+      "kind": "place",
+      "x": 11750,
+      "y": 8778
+    },
+    {
+      "name": "Complejo Deportivo Las Palmas",
+      "kind": "place",
+      "x": 10078,
+      "y": 8289
+    },
+    {
+      "name": "Parque Las Palmas",
+      "kind": "place",
+      "x": 9565,
+      "y": 8293
+    },
+    {
+      "name": "La Lima",
+      "kind": "town",
+      "x": 14741,
+      "y": 10699
+    },
+    {
+      "name": "Choloma",
+      "kind": "town",
+      "x": 13246,
+      "y": 1197
+    },
+    {
+      "name": "San Isidro",
+      "kind": "town",
+      "x": 2673,
+      "y": 998
+    },
+    {
+      "name": "San Pedro Sula",
+      "kind": "town",
+      "x": 9424,
+      "y": 7245
+    }
+  ]
+}

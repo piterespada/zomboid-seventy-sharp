@@ -39,7 +39,7 @@ La misma ubicación vista desde arriba. Conserva la simbología, el nombre de la
 | Navegación por coordenadas y enlace compartible | Disponible |
 | Vista exterior isométrica con texturas | Implementada; requiere generar las imágenes localmente |
 | Texturizado de todas las celdas | 4,161 celdas publicadas en Cloudflare |
-| Puntos de referencia personalizados | Planificado |
+| Puntos de referencia personalizados | Disponible: 176 lugares con nombres, búsqueda y visibilidad por zoom |
 | Seguimiento de jugadores en vivo | Planificado; fuera del visor actual |
 | Visualización interior por plantas | Fuera del alcance actual |
 
@@ -104,7 +104,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Abre la dirección local que indique Vite. Elige una vista desde el panel izquierdo. Puedes buscar una calle, introducir coordenadas X/Y o ajustar el encuadre a todo el mundo.
+Abre la dirección local que indique Vite. Elige una vista desde el panel izquierdo. Puedes buscar una calle o punto de referencia, introducir coordenadas X/Y o ajustar el encuadre a todo el mundo. Los 176 puntos de referencia provienen del archivo Lua del mapa personalizado y se pueden mostrar u ocultar en las tres vistas.
 
 ### Generar las texturas exteriores
 
@@ -129,6 +129,8 @@ src/
 ├── lib/iso.ts                   # Proyecciones y cámara
 ├── lib/map-renderer.ts          # Renderizado vectorial y caché
 ├── lib/streets.ts               # Búsqueda, etiquetas y resaltado
+├── lib/landmarks.ts             # Nombres, búsqueda y etiquetas de lugares
+├── lib/landmarks.json           # 176 puntos de referencia del mapa custom
 ├── lib/texture-map.ts           # Carga y caché de texturas
 └── test/                        # Pruebas automatizadas
 scripts/
