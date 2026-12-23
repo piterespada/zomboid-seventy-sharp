@@ -4,14 +4,13 @@ import { parseWorldMap, parseViewHash, viewHash, WORLD_WIDTH, WORLD_HEIGHT, type
 import { createMapRenderer, ROOFS, MAP_COLORS } from '@/lib/map-renderer';
 import { drawStreetHighlight, drawStreetLabels, findStreets, streetAt, type Street } from '@/lib/streets';
 import { isoZoomAt, panBy, screenToWorld, projectionFor, fitZoom, type MapMode } from '@/lib/iso';
-import { createTextureRenderer, type TextureStatus } from '@/lib/texture-map';
+import { createTextureRenderer, textureSource, type TextureStatus } from '@/lib/texture-map';
 
 // Zona de San Pedro Sula con más edificios.
 const BUILDING_LEGEND = [['Residential', 'Viviendas'], ['RetailAndCommercial', 'Comercios'], ['RestaurantsAndEntertainment', 'Restaurantes y entretenimiento'], ['CommunityServices', 'Servicios comunitarios'], ['Medical', 'Salud y hospitales'], ['Industrial', 'Industrias'], ['yes', 'Sin clasificar']] as const;
 const START: MapView = { x: 9100, y: 7400, zoom: -0.5 };
 
 const MODE_LABELS: Record<MapMode,string> = { textured:'Texturas', symbolic:'Plano isométrico', topdown:'2D' };
-const TEXTURE_URL = import.meta.env['VITE_MAP_TEXTURES_URL'] || '/textures';
 
 type MapControl = { redraw: () => void; go: (x: number, y: number) => void; zoom: (delta: number) => void; fit: () => void };
 export function GameMap() {
@@ -47,7 +46,7 @@ export function GameMap() {
     const updateHash = () => { window.clearTimeout(hashTimer); hashTimer = window.setTimeout(() => window.history.replaceState(window.history.state, '', viewHash(current)), 150); };
     const draw = () => { frame = 0; if(width<=0||height<=0)return; const p=projection(); const pending = render(current, width, height, p); if(modeRef.current==='textured')setTextureStatus(textures.draw(current,width,height));else textures.suspend(); if (selected.current) drawStreetHighlight(drawing, selected.current, current, width, height,p); drawStreetLabels(drawing, streets, current, width, height,p); setView({ ...current }); updateHash(); if (pending) schedule(); };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(draw); };
-    const textures=createTextureRenderer(drawing,TEXTURE_URL,schedule);
+    const textures=createTextureRenderer(drawing,textureSource(window.location.hostname,import.meta.env['VITE_MAP_TEXTURES_URL']),schedule);
     const fit = () => { current = { x: WORLD_WIDTH / 2, y: WORLD_HEIGHT / 2, zoom: Math.max(-6, fitZoom(width,height,WORLD_WIDTH,WORLD_HEIGHT,projection())) }; schedule(); };
     schedule();
     controls.current = {

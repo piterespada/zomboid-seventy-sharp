@@ -65,10 +65,10 @@ presentes en la carpeta indicada, no que dicha carpeta contenga todo el mapa.
 
 ### 3. Uso y publicación
 
-Modo local: el visor solicita `/textures/manifest.json` y carga únicamente las
+Modo local (localhost): el visor solicita `/textures/manifest.json` y carga únicamente las
 celdas que intersectan la vista, con caché de imágenes y límite de solicitudes.
 
-Para servir los archivos desde **un alojamiento autorizado**, utiliza la
+El visor público utiliza por defecto `https://zomboid-seventy-sharp-textures.piterespada.workers.dev`. Para cambiar el origen, utiliza la
 variable de compilación `VITE_MAP_TEXTURES_URL` con la URL base de esa carpeta
 (sin secretos; la URL será visible al cliente), y permite el acceso desde el
 origen del sitio en la configuración CORS. No se requieren cambios de base de
