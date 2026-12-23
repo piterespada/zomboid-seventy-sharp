@@ -38,7 +38,7 @@ La misma ubicación vista desde arriba. Conserva la simbología, el nombre de la
 | Nombres de calles, buscador y resaltado de tramos | Disponible |
 | Navegación por coordenadas y enlace compartible | Disponible |
 | Vista exterior isométrica con texturas | Implementada; requiere generar las imágenes localmente |
-| Texturizado de todas las celdas | Generado localmente; alojamiento pendiente |
+| Texturizado de todas las celdas | 4,161 celdas publicadas en Cloudflare |
 | Puntos de referencia personalizados | Planificado |
 | Seguimiento de jugadores en vivo | Planificado; fuera del visor actual |
 | Visualización interior por plantas | Fuera del alcance actual |
@@ -112,10 +112,10 @@ Para el modo **Texturas**, necesitas una instalación local compatible con Build
 
 Consulta la [guía completa de generación local de texturas](scripts/README-texturas.md) para probar primero una celda y luego procesar el conjunto completo de archivos del mapa.
 
-El visor busca por defecto `public/textures/manifest.json` y las imágenes correspondientes. Para servirlas desde un alojamiento autorizado, se puede configurar `VITE_MAP_TEXTURES_URL` antes de compilar.
+El visor publicado y las vistas previas alojadas cargan las texturas desde [Cloudflare Workers Static Assets](https://zomboid-seventy-sharp-textures.piterespada.workers.dev/), en el plan gratuito, con resoluciones 2 y 8. En localhost utiliza `public/textures/manifest.json` por defecto. La variable de compilación `VITE_MAP_TEXTURES_URL` permite cambiar el origen (por ejemplo, para probar el CDN en local).
 
 > [!NOTE]
-> El propietario generó las 4,161 celdas del mapa personalizado con cero sprites faltantes según el manifiesto y verificó visualmente varias zonas. La publicación de las imágenes se realiza por separado, no mediante Git. El repositorio no distribuye los packs de texturas del juego.
+> El propietario generó las 4,161 celdas del mapa personalizado con cero sprites faltantes según el manifiesto y verificó visualmente varias zonas. El manifiesto y una imagen de alta resolución fueron comprobados en el alojamiento público. Las imágenes (7.23 GiB de datos generados) se publican por separado, no mediante Git. El repositorio no distribuye los packs de texturas del juego.
 
 ## Estructura del repositorio
 

@@ -4,6 +4,14 @@ import type { MapView } from "./world-map";
 export type TextureCell = { x: number; y: number; left: number; top: number; width: number; height: number };
 export type TextureManifest = { version: 1; cellSize: 256; levels: number[]; cells: TextureCell[]; complete: boolean; missingTiles?: number };
 type Entry = { image: HTMLImageElement; pixels: number; used: number };
+const PUBLIC_TEXTURE_URL = "https://zomboid-seventy-sharp-textures.piterespada.workers.dev";
+/** Keep the local generator usable while public and preview deployments use the static CDN. */
+export function textureSource(hostname: string, override?: string): string {
+  if (override?.trim()) return override.trim().replace(/\/+$/, "");
+  return ["localhost", "127.0.0.1", "[::1]", "::1"].includes(hostname)
+    ? "/textures"
+    : PUBLIC_TEXTURE_URL;
+}
 const MAX_PIXELS = 48_000_000;
 const MAX_REQUESTS = 4;
 const isPositive = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n > 0;

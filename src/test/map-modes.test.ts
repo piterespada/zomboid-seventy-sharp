@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fitZoom, isoZoomAt, panBy, project, projectionFor, screenToWorld, unproject } from "@/lib/iso";
-import { parseTextureManifest, textureBounds, textureLevel } from "@/lib/texture-map";
+import { parseTextureManifest, textureBounds, textureLevel, textureSource } from "@/lib/texture-map";
 
 describe("Map modes share world coordinates", () => {
   for (const viewMode of ["textured", "symbolic", "topdown"] as const) {
@@ -29,5 +29,20 @@ describe("Textured cell coordinates",()=>{
     expect(textureLevel(m.levels,4,2,20)).toBe(2);
     expect(()=>parseTextureManifest({version:1,cellSize:300,levels:[8],cells:[],complete:false})).toThrow();
     expect(()=>parseTextureManifest({version:1,cellSize:256,levels:[0],cells:[],complete:false})).toThrow();
+  });
+});
+
+
+describe("Texture source", () => {
+  it("serves local renders on loopback hosts", () => {
+    for (const host of ["localhost", "127.0.0.1", "[::1]", "::1"]) {
+      expect(textureSource(host)).toBe("/textures");
+    }
+  });
+  it("uses the public static endpoint for previews and published sites", () => {
+    expect(textureSource("zomboid-seventy-sharp.lovable.app")).toBe("https://zomboid-seventy-sharp-textures.piterespada.workers.dev");
+  });
+  it("allows a build-time URL to override the default", () => {
+    expect(textureSource("localhost", "https://assets.example.org/")).toBe("https://assets.example.org");
   });
 });
