@@ -8,7 +8,7 @@ El visor utiliza la geometría del mundo personalizado, no el mapa vanilla. Su e
 
 ## Vista previa
 
-Las capturas son del visor funcionando con los datos reales del mundo personalizado.
+Las capturas muestran los datos reales del mundo personalizado; fueron tomadas antes del rediseño de las herramientas flotantes.
 
 ### Vista general del mundo
 
@@ -104,7 +104,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Abre la dirección local que indique Vite. Elige una vista desde el panel izquierdo. Puedes buscar una calle o punto de referencia, introducir coordenadas X/Y o ajustar el encuadre a todo el mundo. Los 176 puntos de referencia provienen del archivo Lua del mapa personalizado y se pueden mostrar u ocultar en las tres vistas.
+Abre la dirección local que indique Vite. Elige una vista mediante los tres símbolos flotantes del lado derecho (2D cenital, 2.5D sin texturas y 2.5D con texturas). La barra flotante izquierda se abre con el menú o cualquiera de sus herramientas; el mapa mantiene el tamaño completo de la ventana en ambos estados. Puedes buscar una calle o punto de referencia, introducir coordenadas X/Y o ajustar el encuadre a todo el mundo. Los 176 puntos de referencia provienen del archivo Lua del mapa personalizado y se pueden mostrar u ocultar en las tres vistas. Los controles de zoom se encuentran abajo a la derecha y las coordenadas y escala horizontal abajo a la izquierda. La escala utiliza la proyección inversa y el zoom en píxeles CSS; expresa distancias del juego con la convención 1 tile = 1 m (no corresponde a una escala geográfica georreferenciada).
 
 ### Generar las texturas exteriores
 

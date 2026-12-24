@@ -1,17 +1,51 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Crosshair, Minus, Plus, PanelLeftClose, PanelLeftOpen, ArrowUpRight, Maximize2 } from 'lucide-react';
+import { Crosshair, Minus, Plus, PanelLeftClose, Menu, ArrowUpRight, Maximize2, Search, MapPin, List, Info } from 'lucide-react';
 import { parseWorldMap, parseViewHash, viewHash, WORLD_WIDTH, WORLD_HEIGHT, type MapView, type WorldMap } from '@/lib/world-map';
 import { createMapRenderer, ROOFS, MAP_COLORS } from '@/lib/map-renderer';
 import { drawStreetHighlight, drawStreetLabels, findStreets, streetAt, type Street } from '@/lib/streets';
 import { isoZoomAt, panBy, screenToWorld, projectionFor, fitZoom, type MapMode } from '@/lib/iso';
 import { createTextureRenderer, textureSource, type TextureStatus } from '@/lib/texture-map';
+import { horizontalMapScale, formatMapDistance } from '@/lib/map-scale';
 import { drawLandmarkLabels, LANDMARKS, MAP_CREDITS, findLandmarks, type Landmark } from '@/lib/landmarks';
 
 // Zona de San Pedro Sula con más edificios.
 const BUILDING_LEGEND = [['Residential', 'Viviendas'], ['RetailAndCommercial', 'Comercios'], ['RestaurantsAndEntertainment', 'Restaurantes y entretenimiento'], ['CommunityServices', 'Servicios comunitarios'], ['Medical', 'Salud y hospitales'], ['Industrial', 'Industrias'], ['yes', 'Sin clasificar']] as const;
 const START: MapView = { x: 9100, y: 7400, zoom: -0.5 };
 
-const MODE_LABELS: Record<MapMode,string> = { textured:'Texturas', symbolic:'Plano isométrico', topdown:'2D' };
+const MODE_LABELS: Record<MapMode,string> = { textured:'2.5D con texturas', symbolic:'2.5D sin texturas', topdown:'2D cenital' };
+const MAP_MODES: MapMode[] = ['topdown', 'symbolic', 'textured'];
+
+function ModeIcon({ mode }: { mode: MapMode }) {
+  const textured = mode === 'textured';
+  return (
+    <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+      {mode === 'topdown' ? (
+        <>
+          <rect x="3" y="3" width="26" height="26" rx="2" />
+          <path d="M13 3v26M3 18h26" strokeWidth="2.5" />
+          <path d="M6.5 6.5h3v8h-3zM17 6.5h8.5v8H17zM17 21.5h8.5v4H17zM6.5 21.5h3v4h-3z" fill="currentColor" stroke="none" opacity=".65" />
+        </>
+      ) : (
+        <>
+          <path d="M2 21 16 13 30 21 16 30Z" fill="currentColor" fillOpacity=".12" />
+          {textured ? (
+            <>
+              <path d="M8 11 16 16 24 11v12l-8 5-8-5Z" fill="#9c9385" stroke="currentColor" />
+              <path d="M8 11 16 3 24 11 16 16Z" fill="#a47a63" />
+              <path d="m11 8 8 5m-5-8 8 5M16 16v12M10.5 15l3 2v3l-3-2zM19 18l3-2v3l-3 2z" strokeWidth="1.1" />
+            </>
+          ) : (
+            <>
+              <path d="m8 10 8-5 8 5-8 5Z" fill="currentColor" fillOpacity=".65" />
+              <path d="M8 10v12l8 5V15" fill="currentColor" fillOpacity=".24" />
+              <path d="m16 15 8-5v12l-8 5Z" fill="currentColor" fillOpacity=".1" />
+            </>
+          )}
+        </>
+      )}
+    </svg>
+  );
+}
 
 type MapControl = { redraw: () => void; go: (x: number, y: number) => void; zoom: (delta: number) => void; fit: () => void };
 export function GameMap() {
@@ -22,7 +56,21 @@ export function GameMap() {
   const [textureStatus,setTextureStatus] = useState<TextureStatus>('Cargando texturas…');
   const switchMode = (next:MapMode)=>{modeRef.current=next;setMode(next);controls.current?.redraw();};
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
-  const [sidebar, setSidebar] = useState(true);
+  const [sidebar, setSidebar] = useState(false);
+  const [focusTarget, setFocusTarget] = useState<{ id: string } | null>(null);
+  const toggleButton = useRef<HTMLButtonElement>(null);
+  const closePanel = () => { setSidebar(false); setFocusTarget(null); toggleButton.current?.focus(); };
+  const openTool = (id: string) => { setSidebar(true); setFocusTarget({ id }); };
+  useEffect(() => {
+    if (sidebar && !focusTarget) {
+      const panel = document.getElementById('map-tool-panel');
+      if (panel) panel.scrollTop = 0;
+    } else if (sidebar && focusTarget) {
+      const target = document.getElementById(focusTarget.id);
+      target?.focus();
+      target?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [sidebar, focusTarget]);
   const [targetX, setTargetX] = useState(''), [targetY, setTargetY] = useState(''), [coordinateError, setCoordinateError] = useState('');
 
   const [streets, setStreets] = useState<Street[]>([]);
@@ -129,40 +177,102 @@ export function GameMap() {
   };
   const names = [...new Set(streets.map(s => s[0]))];
   const go = (event: FormEvent) => { event.preventDefault(); const x = Number(targetX), y = Number(targetY); if (!targetX.trim() || !targetY.trim() || !Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > WORLD_WIDTH || y > WORLD_HEIGHT) { setCoordinateError(`Usa X entre 0 y ${WORLD_WIDTH}, Y entre 0 y ${WORLD_HEIGHT}.`); return; } setCoordinateError(''); controls.current?.go(x, y); };
-  const scale = 2 ** view.zoom;
-  const scaleTiles = 2 ** Math.round(Math.log2(100 / scale));
+  const scale = horizontalMapScale(view.zoom, projectionFor(mode));
+  const zoomPercent = new Intl.NumberFormat('es-HN', { maximumFractionDigits: 1 }).format(2 ** view.zoom * 100);
+  const scaleLabel = formatMapDistance(scale.tiles);
   return (
-    <main className="game-map">
-      <header className="map-header">
-        <div className="map-title"><span className="title-index">PZ / 67</span><div><h1>Project Zomboid Mod #67</h1><p>MAPA DEL MUNDO <span> / </span> {MODE_LABELS[mode].toUpperCase()}</p></div></div>
-      </header>
-      <div className="map-workspace">
-        <aside className={`map-sidebar ${sidebar ? '' : 'sidebar-closed'}`} aria-label="Panel del mapa">
-          <div className="sidebar-section sidebar-intro"><span className="eyebrow">EXPLORADOR</span><h2>El mundo, a tu alcance.</h2><p>Explora el mapa completo del mundo.</p><p style={{fontSize:11,lineHeight:1.45,marginTop:12}}>Thanks to The Indie Stone for creating <a href="https://projectzomboid.com/" target="_blank" rel="noreferrer" style={{textDecoration:'underline'}}>Project Zomboid</a>, which made this possible. This is an unofficial fan production for non-commercial purposes made under the <a href="https://projectzomboid.com/blog/support/terms-conditions/" target="_blank" rel="noreferrer" style={{textDecoration:'underline'}}>Indie Stone Terms</a>.</p></div>
-          <section className="sidebar-section"><h2 className="section-title">Vista del mapa</h2><div role="group" aria-label="Modo de visualización" style={{display:'grid',gap:6}}>{(Object.keys(MODE_LABELS) as MapMode[]).map(kind=><button type="button" key={kind} className="go-button" aria-pressed={mode===kind} onClick={()=>switchMode(kind)} style={{margin:0,opacity:mode===kind?1:0.65,outline:mode===kind?'2px solid currentColor':undefined}}>{MODE_LABELS[kind]}</button>)}</div>{mode==='textured'&&<p role="status">{textureStatus}</p>}</section>
-          <section className="sidebar-section"><h2 className="section-title">Buscar calle</h2><form onSubmit={findStreet}><div className="coordinate-fields" style={{ gridTemplateColumns: '1fr' }}><label><input aria-label="Nombre de calle o avenida" list="street-names" value={query} onChange={e => setQuery(e.target.value)} placeholder="Calle o avenida" /></label></div><datalist id="street-names">{names.map(name => <option key={name} value={name} />)}</datalist><button className="go-button" disabled={!map || !streets.length} type="submit">Buscar</button>{searchInfo && <p role="status">{searchInfo}</p>}</form></section>
-          <section className="sidebar-section">
-            <h2 className="section-title">Puntos de referencia</h2>
-            <label style={{display:'flex',alignItems:'center',gap:8,fontSize:12,marginBottom:12}}><input type="checkbox" checked={showLandmarks} onChange={e=>toggleLandmarks(e.target.checked)} style={{accentColor:'var(--map-green)'}} /> Mostrar nombres</label>
-            <form onSubmit={findLandmark}><div className="coordinate-fields" style={{gridTemplateColumns:'1fr'}}><label><input aria-label="Nombre del punto de referencia" list="landmark-names" value={landmarkQuery} onChange={e=>setLandmarkQuery(e.target.value)} placeholder="Edificio, parque, colonia…" /></label></div>
-              <datalist id="landmark-names">{[...new Set(LANDMARKS.map(p=>p.name))].sort((a,b)=>a.localeCompare(b,'es')).map(name=><option key={name} value={name} />)}</datalist>
-              <button className="go-button" disabled={!map} type="submit">Buscar lugar</button>{landmarkInfo&&<p role="status">{landmarkInfo}</p>}
-            </form>
-          </section>
-          <section className="sidebar-section"><h2 className="section-title"><Crosshair size={16} /> Ir a coordenadas</h2><form onSubmit={go}><div className="coordinate-fields"><label>X<input aria-label="Coordenada X" inputMode="decimal" type="number" step="any" value={targetX} onChange={e => setTargetX(e.target.value)} placeholder="0" /></label><label>Y<input aria-label="Coordenada Y" inputMode="decimal" type="number" step="any" value={targetY} onChange={e => setTargetY(e.target.value)} placeholder="0" /></label></div><button className="go-button" disabled={!map} type="submit">Ir a ubicación <ArrowUpRight size={16} /></button>{coordinateError && <p className="coordinate-error" role="alert">{coordinateError}</p>}</form></section>
-          <section className="sidebar-section legend"><h2 className="section-title">LEYENDA DEL MAPA</h2><div><i style={{background:MAP_COLORS.forest}} />Bosques y naturaleza</div><div><i style={{background:MAP_COLORS.water}} />Agua y ríos</div><div><i style={{background:MAP_COLORS.road}} />Carreteras y senderos</div><div><i style={{background:MAP_COLORS.rail}} />Ferrocarril</div><h3 className="section-title">EDIFICIOS</h3>{BUILDING_LEGEND.map(([kind, label]) => <div key={kind}><i style={{ background: ROOFS[kind] }} />{label}</div>)}</section>
-          <section className="sidebar-section" style={{fontSize:10,lineHeight:1.5}} aria-label="Créditos del mapa"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" style={{textDecoration:'underline'}}>{MAP_CREDITS[0]}</a>{MAP_CREDITS.slice(1).map(credit=><div key={credit}>{credit}</div>)}</section>
-        </aside>
-        <div className="map-stage">
-          <div className="map-surface" ref={surface} tabIndex={0} role="region" aria-label="Mapa interactivo" data-testid="map-surface"><canvas ref={canvas} aria-label={`Mapa del mundo · ${MODE_LABELS[mode]}`} /></div>
-          <button className="panel-toggle map-tool" aria-label={sidebar ? 'Ocultar panel' : 'Mostrar panel'} onClick={() => setSidebar(!sidebar)}>{sidebar ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}</button>
-          <div className="map-tools"><button className="map-tool" aria-label="Acercar" disabled={!map} onClick={() => controls.current?.zoom(0.5)}><Plus size={21} /></button><button className="map-tool" aria-label="Alejar" disabled={!map} onClick={() => controls.current?.zoom(-0.5)}><Minus size={21} /></button><button className="map-tool fit-tool" aria-label="Ver todo el mapa" disabled={!map} onClick={() => controls.current?.fit()}><Maximize2 size={18} /></button></div>
-          <div className="map-scale"><span style={{ width: Math.min(180, scaleTiles * scale) }} />{scaleTiles.toLocaleString('es')} tiles</div>
-          {!map && <div className="map-loading" role="status">{error ? <><h2>No se pudo cargar el mapa</h2><p>{error}</p><button onClick={() => setRetry(retry + 1)}>Reintentar</button></> : <><span className="loading-ring" /><h2>Cargando el mundo…</h2><p>Leyendo el mapa vectorial</p></>}</div>}
-          <div className="map-hint">{mode==='textured'?textureStatus:MODE_LABELS[mode]} <span>·</span> Arrastra o pellizca para explorar</div>
+    <main className="game-map" aria-label="Zomboid Seventy Sharp">
+      <div className="map-stage">
+        <div className="map-surface" ref={surface} tabIndex={0} role="region" aria-label="Mapa interactivo" data-testid="map-surface">
+          <canvas ref={canvas} aria-label={`Mapa del mundo · ${MODE_LABELS[mode]}`} />
+        </div>
+        {!map && <div className="map-loading" role="status">{error ? <><h2>No se pudo cargar el mapa</h2><p>{error}</p><button onClick={() => setRetry(retry + 1)}>Reintentar</button></> : <><span className="loading-ring" /><h2>Cargando el mundo…</h2><p>Leyendo el mapa vectorial</p></>}</div>}
+
+        <div className="map-left-dock">
+          <aside className={`map-hud map-sidebar ${sidebar ? 'is-expanded' : ''}`} aria-label="Herramientas del mapa" onKeyDown={event => { if (event.key === 'Escape' && sidebar) { event.stopPropagation(); closePanel(); } }}>
+            <nav className="map-rail" aria-label="Barra de herramientas">
+              <button type="button" ref={toggleButton} className="map-tool" aria-label={sidebar ? 'Retraer herramientas' : 'Expandir herramientas'} title={sidebar ? 'Retraer herramientas' : 'Expandir herramientas'} aria-expanded={sidebar} aria-controls="map-tool-panel" onClick={() => sidebar ? closePanel() : setSidebar(true)}>
+                {sidebar ? <PanelLeftClose /> : <Menu />}
+              </button>
+              <span className="rail-divider" />
+              <button type="button" className="map-tool" aria-label="Buscar calles" title="Buscar calles" onClick={() => openTool('map-street-search')}><Search /></button>
+              <button type="button" className="map-tool" aria-label="Puntos de referencia" title="Puntos de referencia" onClick={() => openTool('map-landmark-search')}><MapPin /></button>
+              <button type="button" className="map-tool" aria-label="Ir a coordenadas" title="Ir a coordenadas" onClick={() => openTool('map-coordinate-x')}><Crosshair /></button>
+              <span className="rail-divider" />
+              <button type="button" className="map-tool" aria-label="Leyenda del mapa" title="Leyenda del mapa" onClick={() => openTool('map-legend')}><List /></button>
+              <button type="button" className="map-tool" aria-label="Información y créditos" title="Información y créditos" onClick={() => openTool('map-credits')}><Info /></button>
+            </nav>
+            <div id="map-tool-panel" className="map-tool-panel" hidden={!sidebar}>
+              <section className="sidebar-section">
+                <h2 className="section-title">Buscar calles</h2>
+                <form onSubmit={findStreet}>
+                  <div className="map-search-field"><input id="map-street-search" aria-label="Nombre de calle o avenida" list="street-names" value={query} onChange={e => setQuery(e.target.value)} placeholder="Calle o avenida" /><button type="submit" className="map-search-button" aria-label="Buscar" title="Buscar calle" disabled={!map || !streets.length}><Search size={17} /></button></div>
+                  <datalist id="street-names">{names.map(name => <option key={name} value={name} />)}</datalist>
+                  {searchInfo && <p className="map-feedback" role="status">{searchInfo}</p>}
+                </form>
+              </section>
+              <section className="sidebar-section">
+                <h2 className="section-title">Puntos de referencia</h2>
+                <form onSubmit={findLandmark}>
+                  <div className="map-search-field"><input id="map-landmark-search" aria-label="Nombre del punto de referencia" list="landmark-names" value={landmarkQuery} onChange={e => setLandmarkQuery(e.target.value)} placeholder="Edificio, parque, colonia…" /><button type="submit" className="map-search-button" aria-label="Buscar lugar" title="Buscar lugar" disabled={!map}><Search size={17} /></button></div>
+                  <datalist id="landmark-names">{[...new Set(LANDMARKS.map(p=>p.name))].sort((a,b)=>a.localeCompare(b,'es')).map(name=><option key={name} value={name} />)}</datalist>
+                  {landmarkInfo && <p className="map-feedback" role="status">{landmarkInfo}</p>}
+                </form>
+                <label className="map-checkbox"><input type="checkbox" checked={showLandmarks} onChange={e => toggleLandmarks(e.target.checked)} /> Mostrar nombres</label>
+              </section>
+              <section className="sidebar-section">
+                <h2 className="section-title">Coordenadas</h2>
+                <form onSubmit={go}>
+                  <div className="coordinate-fields"><label>X<input id="map-coordinate-x" aria-label="Coordenada X" inputMode="decimal" type="number" step="any" value={targetX} onChange={e => setTargetX(e.target.value)} placeholder="0" /></label><label>Y<input aria-label="Coordenada Y" inputMode="decimal" type="number" step="any" value={targetY} onChange={e => setTargetY(e.target.value)} placeholder="0" /></label></div>
+                  <button className="go-button" disabled={!map} type="submit">Ir a ubicación <ArrowUpRight size={16} /></button>
+                  {coordinateError && <p className="map-feedback" role="alert">{coordinateError}</p>}
+                </form>
+              </section>
+              <section id="map-legend" tabIndex={-1} className="sidebar-section legend" aria-label="Leyenda del mapa">
+                <h2 className="section-title">Leyenda</h2>
+                <div className="legend-grid">
+                  <div><i style={{background:MAP_COLORS.forest}} />Bosques y naturaleza</div><div><i style={{background:MAP_COLORS.water}} />Agua y ríos</div><div><i style={{background:MAP_COLORS.road}} />Carreteras y senderos</div><div><i style={{background:MAP_COLORS.rail}} />Ferrocarril</div>
+                </div>
+                <h3>Edificios</h3>
+                <div className="legend-grid">{BUILDING_LEGEND.map(([kind, label]) => <div key={kind}><i style={{ background: ROOFS[kind] }} />{label}</div>)}</div>
+              </section>
+              <section id="map-credits" tabIndex={-1} className="sidebar-section map-credits" aria-label="Créditos del mapa">
+                <h2 className="section-title">Información y créditos</h2>
+                <p>Zomboid Seventy Sharp · Build 42.23<br />{WORLD_WIDTH.toLocaleString('es-HN')} × {WORLD_HEIGHT.toLocaleString('es-HN')} tiles</p>
+                <p>Thanks to The Indie Stone for creating <a href="https://projectzomboid.com/" target="_blank" rel="noreferrer">Project Zomboid</a>, which made this possible. This is an unofficial fan production for non-commercial purposes made under the <a href="https://projectzomboid.com/blog/support/terms-conditions/" target="_blank" rel="noreferrer">Indie Stone Terms</a>.</p>
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{MAP_CREDITS[0]}</a>{MAP_CREDITS.slice(1).map(credit => <div key={credit}>{credit}</div>)}
+              </section>
+            </div>
+          </aside>
+        </div>
+
+        <div className="map-right-dock">
+          <div className="map-hud map-rail" role="group" aria-label="Modo de visualización">
+            {MAP_MODES.map(kind => <button type="button" key={kind} className="map-tool" aria-label={MODE_LABELS[kind]} aria-pressed={mode === kind} title={MODE_LABELS[kind]} onClick={() => switchMode(kind)}><ModeIcon mode={kind} /></button>)}
+          </div>
+        </div>
+
+        <div className="map-hud map-position">
+          <div className="map-position-readout"><Crosshair size={15} aria-hidden="true" /><span data-testid="cursor-coordinates">X {cursor?.x ?? Math.round(view.x)} <span className="map-coordinate-separator">·</span> Y {cursor?.y ?? Math.round(view.y)}</span></div>
+          <div className="map-scale" title="Escala horizontal sobre el terreno. Equivalencia del juego: 1 tile = 1 m (no georreferenciada)." aria-label={`Escala horizontal: ${scaleLabel}, ${scale.tiles} tiles`}>
+            <div className="map-scale-segment" data-testid="map-scale" data-tiles={scale.tiles} style={{ width: scale.pixels }} />
+            <div className="map-scale-label" style={{ width: scale.pixels }}><span>0</span><span>{scaleLabel}</span></div>
+          </div>
+        </div>
+
+        <div className="map-bottom-center">
+          <a className="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{MAP_CREDITS[0]}</a>
+          {mode === 'textured' && <span className="map-texture-status" role="status">{textureStatus}</span>}
+        </div>
+
+        <div className="map-hud map-zoom" role="group" aria-label="Controles de zoom">
+          <button type="button" className="map-tool" aria-label="Alejar" title="Alejar" disabled={!map} onClick={() => controls.current?.zoom(-0.5)}><Minus /></button>
+          <span data-testid="map-zoom" className="map-zoom-readout" title="Escala de zoom respecto a un píxel por unidad de proyección">{zoomPercent}%</span>
+          <button type="button" className="map-tool" aria-label="Acercar" title="Acercar" disabled={!map} onClick={() => controls.current?.zoom(0.5)}><Plus /></button>
+          <span className="zoom-divider" />
+          <button type="button" className="map-tool" aria-label="Ver todo el mapa" title="Ver todo el mapa" disabled={!map} onClick={() => controls.current?.fit()}><Maximize2 size={20} /></button>
         </div>
       </div>
-      <footer className="map-footer"><div><Crosshair size={13} /><span data-testid="cursor-coordinates">X {cursor?.x ?? Math.round(view.x)} <span>/</span> Y {cursor?.y ?? Math.round(view.y)}</span></div><span className="footer-center">18688 × 14592 tiles <span>·</span> {MODE_LABELS[mode]}</span><span data-testid="map-zoom">Zoom {view.zoom.toFixed(2)}×</span></footer>
     </main>
   );
 }
