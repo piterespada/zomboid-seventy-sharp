@@ -4,7 +4,15 @@ Mapa interactivo de **San Pedro Sula y sus alrededores** para un mundo personali
 
 **[Abrir el mapa](https://zomboid-seventy-sharp.lovable.app/)** · [Ejecutar en local](#ejecutar-el-visor-localmente) · [Generar texturas](scripts/README-texturas.md)
 
-![Vista general del mundo personalizado de 18 688 × 14 592 tiles](docs/screenshots/mapa-completo.webp)
+![San Pedro Sula en 2.5D con texturas exteriores y controles flotantes](docs/screenshots/detalle.webp)
+
+## Galería del visor
+
+| 2D cenital · Mercado Guamilito | 2.5D sin texturas · Mercado Guamilito |
+| --- | --- |
+| ![Calles alrededor del Mercado Guamilito en vista cenital](docs/screenshots/vista-2d.webp) | ![El mismo sector en vista isométrica](docs/screenshots/plano-isometrico.webp) |
+| **Búsqueda de lugares y leyenda** | **Mapa completo · 18 688 × 14 592 tiles** |
+| ![Panel lateral abierto con el Mercado Guamilito seleccionado](docs/screenshots/busqueda.webp) | ![Vista general con los nombres de las localidades](docs/screenshots/mapa-completo.webp) |
 
 ### Ir directamente a un lugar
 
@@ -21,25 +29,6 @@ Mapa interactivo de **San Pedro Sula y sus alrededores** para un mundo personali
 | 2D cenital | Para seguir una carretera o comparar rutas desde arriba. |
 | 2.5D sin texturas | Para identificar edificios por color con la ayuda de la leyenda. Es la vista inicial. |
 | 2.5D con texturas | Para reconocer exteriores al acercarte. Desde lejos o mientras se cargan las imágenes verás el plano vectorial. |
-
-<details>
-<summary>Comparar el mismo sector en 2.5D y 2D</summary>
-
-Estas capturas son anteriores al rediseño de los controles flotantes.
-
-### Plano isométrico
-
-Permite distinguir las huellas de edificios por categoría, sin que sus fachadas oculten las vías.
-
-![Plano isométrico con calles etiquetadas y edificios coloreados](docs/screenshots/plano-isometrico.webp)
-
-### Vista 2D cenital
-
-La misma ubicación vista desde arriba. Conserva la simbología, el nombre de las calles y las coordenadas del mundo.
-
-![Vista cenital 2D del mismo sector del mapa](docs/screenshots/vista-2d.webp)
-
-</details>
 
 ### Controles
 
@@ -170,6 +159,6 @@ Datos cartográficos de [© OpenStreetMap contributors](https://www.openstreetma
 
 Thanks to The Indie Stone for creating [Project Zomboid](https://projectzomboid.com/), which made this possible. This is an unofficial fan production for non-commercial purposes made under the [Indie Stone Terms](https://projectzomboid.com/blog/support/terms-conditions/).
 
-Proyecto independiente, no oficial y no afiliado a The Indie Stone. Project Zomboid y sus recursos pertenecen a sus titulares correspondientes. Las capturas del README muestran la representación vectorial del mapa personalizado. Los recursos del juego necesarios para generar las texturas se obtienen de la instalación local, no del repositorio.
+Proyecto independiente, no oficial y no afiliado a The Indie Stone. Project Zomboid y sus recursos pertenecen a sus titulares correspondientes. Las capturas muestran el visor del mapa personalizado en sus tres modos. Los recursos del juego necesarios para generar las texturas se obtienen de la instalación local, no del repositorio.
 
 No hay una licencia de software declarada en este repositorio. Su visibilidad pública no implica por sí sola autorización para reutilizar o redistribuir todos sus contenidos.
