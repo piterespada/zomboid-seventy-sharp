@@ -1,20 +1,31 @@
 # Zomboid Seventy Sharp
 
-**Mapa interactivo de un mundo personalizado de Project Zomboid y futuro sistema de seguimiento multijugador.**
+Mapa interactivo de **San Pedro Sula y sus alrededores** para un mundo personalizado de **Project Zomboid Build 42.23**. Explora calles y edificios, busca entre 176 puntos de referencia y comparte un punto de encuentro con tu grupo.
 
-Proyecto comunitario e independiente para **Project Zomboid Build 42.23**, diseñado para facilitar la exploración del mapa y, en una segunda fase, mostrar la posición y el estado de los supervivientes en partidas alojadas por uno de los jugadores (*hosted*).
+**[Abrir el mapa](https://zomboid-seventy-sharp.lovable.app/)** · [Ejecutar en local](#ejecutar-el-visor-localmente) · [Generar texturas](scripts/README-texturas.md)
 
-El visor utiliza la geometría del mundo personalizado, no el mapa vanilla. Su extensión es de **18,688 × 14,592 tiles**.
+![Vista general del mundo personalizado de 18 688 × 14 592 tiles](docs/screenshots/mapa-completo.webp)
 
-## Vista previa
+### Ir directamente a un lugar
 
-Las capturas muestran los datos reales del mundo personalizado; fueron tomadas antes del rediseño de las herramientas flotantes.
+[San Pedro Sula](https://zomboid-seventy-sharp.lovable.app/#9424.0x7245.0x0.000) · [Choloma](https://zomboid-seventy-sharp.lovable.app/#13246.0x1197.0x0.000) · [La Lima](https://zomboid-seventy-sharp.lovable.app/#14741.0x10699.0x0.000) · [San Isidro](https://zomboid-seventy-sharp.lovable.app/#2673.0x998.0x0.000) · [Mercado Guamilito](https://zomboid-seventy-sharp.lovable.app/#9248.0x6944.0x2.000)
 
-### Vista general del mundo
+## Cómo usar el mapa
 
-El encuadre completo permite reconocer las principales zonas urbanas, cuerpos de agua y vías de comunicación del mapa.
+1. **Busca un destino.** En la barra izquierda, usa la lupa para resaltar una calle o el marcador para buscar un lugar por nombre. Si tienes coordenadas del juego, abre **Ir a coordenadas** e introduce X e Y.
+2. **Elige la vista.** Los tres botones de la derecha cambian la proyección sin perder el centro del mapa.
+3. **Comparte la ubicación.** Cuando termines de mover el mapa, copia la dirección del navegador. El enlace guarda el centro y el zoom. Quien lo abra verá el plano 2.5D sin texturas, sin la selección de búsqueda.
 
-![Mapa personalizado completo de 18,688 × 14,592 tiles](docs/screenshots/mapa-completo.webp)
+| Vista | Cuándo usarla |
+| --- | --- |
+| 2D cenital | Para seguir una carretera o comparar rutas desde arriba. |
+| 2.5D sin texturas | Para identificar edificios por color con la ayuda de la leyenda. Es la vista inicial. |
+| 2.5D con texturas | Para reconocer exteriores al acercarte. Desde lejos o mientras se cargan las imágenes verás el plano vectorial. |
+
+<details>
+<summary>Comparar el mismo sector en 2.5D y 2D</summary>
+
+Estas capturas son anteriores al rediseño de los controles flotantes.
 
 ### Plano isométrico
 
@@ -28,22 +39,21 @@ La misma ubicación vista desde arriba. Conserva la simbología, el nombre de la
 
 ![Vista cenital 2D del mismo sector del mapa](docs/screenshots/vista-2d.webp)
 
-## Funcionalidades
+</details>
 
-| Funcionalidad | Estado |
+### Controles
+
+| Acción | Control |
 | --- | --- |
-| Mapa vectorial del mundo completo, con zoom y desplazamiento | Disponible |
-| Plano isométrico con edificios representados mediante huellas de colores | Disponible |
-| Vista cenital 2D con simbología cartográfica | Disponible |
-| Nombres de calles, buscador y resaltado de tramos | Disponible |
-| Navegación por coordenadas y enlace compartible | Disponible |
-| Vista exterior isométrica con texturas | Implementada; requiere generar las imágenes localmente |
-| Texturizado de todas las celdas | 4,161 celdas publicadas en Cloudflare |
-| Puntos de referencia personalizados | Disponible: 176 lugares con nombres, búsqueda y visibilidad por zoom |
-| Seguimiento de jugadores en vivo | Planificado; fuera del visor actual |
-| Visualización interior por plantas | Fuera del alcance actual |
+| Desplazarse | Arrastra el mapa o usa las flechas con el mapa enfocado. |
+| Acercar o alejar | Usa la rueda sobre el punto de interés, las teclas `+` y `-` o los botones inferiores derechos. |
+| Recuperar la vista general | Pulsa **Ver todo el mapa** junto al zoom. |
+| Ocultar o recuperar etiquetas de lugares | Activa o desactiva **Mostrar nombres** en **Puntos de referencia**. |
+| Cerrar el panel izquierdo | Pulsa **Retraer herramientas** o presiona `Esc` dentro del panel. |
 
-El modo de texturas carga imágenes de las celdas visibles a distintas resoluciones. Si no están disponibles, o el zoom es demasiado lejano, muestra la simbología vectorial como alternativa.
+La escala inferior izquierda mide la distancia horizontal sobre el terreno según la proyección y el zoom. Usa la equivalencia del juego de **1 tile = 1 m**.
+
+El visor permite explorar el mapa sin instalar el juego. El seguimiento de jugadores en vivo está previsto para una segunda fase. Los interiores por planta quedan fuera del alcance actual.
 
 ## Arquitectura
 
@@ -104,18 +114,19 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Abre la dirección local que indique Vite. Elige una vista mediante los tres símbolos flotantes del lado derecho (2D cenital, 2.5D sin texturas y 2.5D con texturas). La barra flotante izquierda se abre con el menú o cualquiera de sus herramientas; el mapa mantiene el tamaño completo de la ventana en ambos estados. Puedes buscar una calle o punto de referencia, introducir coordenadas X/Y o ajustar el encuadre a todo el mundo. Los 176 puntos de referencia provienen del archivo Lua del mapa personalizado y se pueden mostrar u ocultar en las tres vistas. Los controles de zoom se encuentran abajo a la derecha y las coordenadas y escala horizontal abajo a la izquierda. La escala utiliza la proyección inversa y el zoom en píxeles CSS; expresa distancias del juego con la convención 1 tile = 1 m (no corresponde a una escala geográfica georreferenciada).
+Abre la dirección local que indique Vite.
 
-### Generar las texturas exteriores
+### Texturas en desarrollo
 
-Para el modo **Texturas**, necesitas una instalación local compatible con Build 42.23, los pares `.lotheader` y `.lotpack` del mapa personalizado y Python con Pillow.
+El visor publicado y las vistas previas alojadas usan Cloudflare. Las imágenes de las **4 161 celdas** se publican por separado en dos niveles de detalle (2 y 8). En `localhost`, el visor busca el manifiesto en `public/textures/manifest.json`.
 
-Consulta la [guía completa de generación local de texturas](scripts/README-texturas.md) para probar primero una celda y luego procesar el conjunto completo de archivos del mapa.
+Para usar las imágenes publicadas en tu equipo, añade esta línea a `.env.local` en la raíz del proyecto y reinicia Vite.
 
-El visor publicado y las vistas previas alojadas cargan las texturas desde [Cloudflare Workers Static Assets](https://zomboid-seventy-sharp-textures.piterespada.workers.dev/), en el plan gratuito, con resoluciones 2 y 8. En localhost utiliza `public/textures/manifest.json` por defecto. La variable de compilación `VITE_MAP_TEXTURES_URL` permite cambiar el origen (por ejemplo, para probar el CDN en local).
+```dotenv
+VITE_MAP_TEXTURES_URL=https://zomboid-seventy-sharp-textures.piterespada.workers.dev
+```
 
-> [!NOTE]
-> El propietario generó las 4,161 celdas del mapa personalizado con cero sprites faltantes según el manifiesto y verificó visualmente varias zonas. El manifiesto y una imagen de alta resolución fueron comprobados en el alojamiento público. Las imágenes (7.23 GiB de datos generados) se publican por separado, no mediante Git. El repositorio no distribuye los packs de texturas del juego.
+Para **generar tus propias imágenes**, deja la variable sin definir y sigue la [guía de generación local](scripts/README-texturas.md). Necesitarás una instalación compatible con Build 42.23, los archivos `.lotheader` y `.lotpack` del mundo personalizado y Python con Pillow. Prueba primero una celda. El conjunto completo generado para este mapa ocupa 7.23 GiB.
 
 ## Estructura del repositorio
 
@@ -155,8 +166,10 @@ Usa ramas independientes y revisa los cambios en un Pull Request antes de fusion
 
 ## Derechos y atribución
 
+Datos cartográficos de [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Mapa creado con KnoxMap de euclid80tr, con la colaboración de PonSky, SolarisMare, yoruvell, hamurabi11, spongebobik, Soner Kochan, Tom N y Zombaxx.
+
 Thanks to The Indie Stone for creating [Project Zomboid](https://projectzomboid.com/), which made this possible. This is an unofficial fan production for non-commercial purposes made under the [Indie Stone Terms](https://projectzomboid.com/blog/support/terms-conditions/).
 
 Proyecto independiente, no oficial y no afiliado a The Indie Stone. Project Zomboid y sus recursos pertenecen a sus titulares correspondientes. Las capturas del README muestran la representación vectorial del mapa personalizado. Los recursos del juego necesarios para generar las texturas se obtienen de la instalación local, no del repositorio.
 
-No hay una licencia de software declarada en este repositorio; su visibilidad pública no implica por sí sola autorización para reutilizar o redistribuir todos sus contenidos.
+No hay una licencia de software declarada en este repositorio. Su visibilidad pública no implica por sí sola autorización para reutilizar o redistribuir todos sus contenidos.
